@@ -1,0 +1,77 @@
+= Gateway not detected or no COM port showing up?
+
+If the gateway does not connect (the GUI stays on "Connect" instead of switching to "Disconnect", or the API/scripts report the COM port could not be found), the underlying cause is usually that Windows has not installed a VCP (Virtual COM Port) driver for the gateway's FTDI USB-to-serial chip, so no COM port for it shows up.
+
+[#finding-the-com-port]
+== Finding the COM port in Device Manager
+
+**1. Open Device Manager**: press `Win + X` and select *Device Manager*, or press `Win + R`, type `devmgmt.msc` and press `Enter`.
+
+**2. Expand "Ports (COM & LPT)"** by clicking the arrow next to it. Each connected serial device is listed as `<name> (COMx)`.
+
+**3. Identify the gateway port.** The gateway usually appears as `USB Serial Port (COMx)`. Note the number `x`; this is the COM port number used by the GUI and SDK.
+
+TIP: If more than one port is listed, unplug the gateway's USB cable and watch which entry disappears, then plug it back in. The entry that reappears is the gateway.
+
+IMPORTANT: If the port is *not listed* there, check under **Other devices** or **Universal Serial Bus controllers** for an entry with a yellow warning icon. This confirms the driver is missing.
+
+[#installing-the-ftdi-vcp-driver]
+== Installing the FTDI VCP driver
+
+**1. Download the VCP driver** for your Windows version from the official FTDI site: https://ftdichip.com/drivers/vcp-drivers/
+
+**2. Unplug and reconnect the gateway** after installation.
+
+**3. Confirm a `COMx` port now appears** under "Ports (COM & LPT)" in Device Manager.
+
+**4. Reconnect the gateway** in the GUI or re-run the script/workflow.
+
+[NOTE]
+====
+If a COM port appears but the gateway still does not connect, it may not be the expected device, or the port must be selected manually instead of relying on auto-detection.
+====
+
+[#setting-the-com-port]
+== Setting the COM port manually
+
+By default the COM port is auto-detected. Select it manually if auto-detection picks the wrong device or fails to find the gateway. Use the port *number* found above (e.g. `5` for `COM5`).
+
+[tabs]
+====
+GUI::
++
+--
+. Open the *Hardware Setup* view while the gateway is disconnected.
+. Open the COM port drop-down next to *Connect*. It lists `Auto` and every COM port currently present.
+. Select the gateway port (e.g. `COM5`) and click *Connect*.
+
+image::troubleshooting/GUI comm port selector.png[COM port selector in the Hardware Setup view,align="center"]
+
+To change the fallback port that `Auto` uses when it cannot detect the gateway, edit the `COMPort` setting in `MolekuGUIDLL.exe.config` in the installation folder with a text editor, and restart the GUI:
+
+[source,xml]
+----
+<setting name="COMPort" serializeAs="String">
+  <value>5</value>
+</setting>
+----
+
+TIP: The file contains many lines, use the search function of your text editor to find `COMPort`.
+--
+
+SDK::
++
+--
+Pass the port number when creating the `MolecuPython` object:
+
+[source,python]
+----
+from src.MolecuPython import MolecuPython
+
+molecu_python = MolecuPython(comPort=5)  # COM5
+molecu_python.init_gateway()
+----
+
+Without the `comPort` argument, `init_gateway()` searches for the port with `VID:PID=0403:6015` and raises a `RuntimeError` ("Com port not found") if there is none.
+--
+====

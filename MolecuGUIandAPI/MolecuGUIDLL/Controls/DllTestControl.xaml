@@ -1,0 +1,57 @@
+﻿<UserControl x:Class="MolekuGUIDLL.Controls.DllTestControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MolekuGUIDLL.Controls"
+             mc:Ignorable="d" Height="295.312" Width="905.909"
+             DataContext="{Binding MainVM, Source={StaticResource Locator}}">
+
+    <Grid Background="#d5d4d5">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="53*"/>
+            <ColumnDefinition Width="400*"/>
+        </Grid.ColumnDefinitions>
+        <Button x:Name="butTestDllSerialport" Content="Call Dll Serial Port Test" HorizontalAlignment="Left" Margin="10,191,0,0" VerticalAlignment="Top" Width="148" Click="ButTestDllSerialport_Click" Grid.ColumnSpan="2"/>
+        <Label x:Name="lblIdentityResult" Content="" HorizontalAlignment="Left" Margin="78,191,0,0" VerticalAlignment="Top" Width="589" Background="White" Grid.Column="1"/>
+        <Button x:Name="butTestApiCall" Content="Call API Identity" HorizontalAlignment="Left" Margin="10,148,0,0" VerticalAlignment="Top" Width="148" Click="ButTestApiCall_Click" Grid.ColumnSpan="2"/>
+        <Label x:Name="lblIdentityResult2" Content="" HorizontalAlignment="Left" Margin="78,148,0,0" VerticalAlignment="Top" Width="96" Background="White" Grid.Column="1"/>
+        <Button x:Name="butTestDllCall_Copy" Content="Call Dll Identity" HorizontalAlignment="Left" Margin="10,104,0,0" VerticalAlignment="Top" Width="148" Click="ButTestDllCall_Click" Grid.ColumnSpan="2">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.1,0.1">
+                    <GradientStop Color="#FFBBBBBB" Offset="0"/>
+                    <GradientStop Color="White" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
+        <Button x:Name="butDllInitDevice" Content="Call Dll Init Subsystem" HorizontalAlignment="Left" Margin="231,22,0,0" VerticalAlignment="Top" Width="148" Click="ButDllInitDevice_Click" Grid.Column="1"/>
+        <Button x:Name="butDllPing" Content="Ping" HorizontalAlignment="Left" Margin="403,54,0,0" VerticalAlignment="Top" Width="85" Click="ButDllPing_Click" Grid.Column="1"/>
+        <Button x:Name="butDllCloseDevice" Content="Call Dll Close Subsystem" HorizontalAlignment="Left" Margin="231,51,0,0" VerticalAlignment="Top" Width="148" Click="ButDllCloseDevice_Click" Grid.Column="1"/>
+        <Label Content="Moleku Dll Test Control" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" FontSize="24" FontWeight="Bold" FontFamily="Arial" FontStyle="Italic" Grid.ColumnSpan="2"/>
+        <Button x:Name="butDllStats" Content="Stats" HorizontalAlignment="Left" Margin="403,84,0,0" VerticalAlignment="Top" Width="148" Click="ButDllStats_Click" Grid.Column="1"/>
+        <Button x:Name="butDllArm" Content="Arm" HorizontalAlignment="Left" Margin="569,141,0,0" VerticalAlignment="Top" Width="98" Click="ButDllArm_Click" Grid.Column="1"/>
+        <Button x:Name="butDllDownload" Content="Download" HorizontalAlignment="Left" Margin="569,112,0,0" VerticalAlignment="Top" Width="98" Click="ButDllDownload_Click" Grid.Column="1"/>
+        <Button x:Name="butDllInitRack" Content="Init Rack" HorizontalAlignment="Left" Margin="403,22,0,0" VerticalAlignment="Top" Width="148" Click="ButDllInitRack_Click" Grid.Column="1"/>
+        <Button x:Name="butDllWakeUp" Content="Wake Up" HorizontalAlignment="Left" Margin="569,12,0,0" VerticalAlignment="Top" Width="98" Click="ButDllWakeUp_Click" Grid.Column="1"/>
+        <Button x:Name="butDllInitSensors" Content="Init Sensors" HorizontalAlignment="Left" Margin="570,62,0,0" VerticalAlignment="Top" Width="97" Click="ButDllInitSensors_Click" Grid.Column="1"/>
+        <Label x:Name="lblPingResult" Content="" HorizontalAlignment="Left" Margin="505,45,0,0" VerticalAlignment="Top" Width="46" Background="White" Grid.Column="1"/>
+        <TextBox x:Name="TBTestNuber" HorizontalAlignment="Left" Height="23" Margin="163,233,0,0" TextWrapping="Wrap" Text="0" VerticalAlignment="Top" Width="74" Grid.Column="1"/>
+        <Label Content="Test Number&#xD;&#xA;" HorizontalAlignment="Left" Margin="78,229,0,0" VerticalAlignment="Top" Width="96" Height="23" Grid.Column="1"/>
+        <TextBox x:Name="TBSensorId" HorizontalAlignment="Left" Height="23" Margin="414,233,0,0" TextWrapping="Wrap" Text="0101" VerticalAlignment="Top" Width="74" Grid.Column="1"/>
+        <Label Content="Sensor ID" HorizontalAlignment="Left" Margin="333,229,0,0" VerticalAlignment="Top" Width="65" Height="23" RenderTransformOrigin="2.625,0.739" Grid.Column="1"/>
+        <Button x:Name="butDllMeasure" Content="Measure" HorizontalAlignment="Left" Margin="569,167,0,0" VerticalAlignment="Top" Width="98" Click="butDllMeasure_Click" Grid.Column="1"/>
+        <Button x:Name="butDllPingAll" Content="PingAll" HorizontalAlignment="Left" Margin="570,37,0,0" VerticalAlignment="Top" Width="97" Click="butDllPingAll_Click" Grid.Column="1"/>
+        <Button x:Name="butDllTestConfiguration" Content="Load Configuration" HorizontalAlignment="Left" Margin="231,109,0,0" VerticalAlignment="Top" Width="148" Click="ButDllTestConfiguration_Click" Grid.Column="1"/>
+        <Button x:Name="butDllInstallCallbacks" Content="Install Callbacks" HorizontalAlignment="Left" Margin="231,148,0,0" VerticalAlignment="Top" Width="148" Click="ButDllInstallCallbacks_Click" Grid.Column="1"/>
+        <Button x:Name="butDllSensorData" Content="SensorData" HorizontalAlignment="Left" Margin="403,109,0,0" VerticalAlignment="Top" Width="148" Click="ButDllSensorData_Click" Grid.Column="1"/>
+        <Button x:Name="butDllGetSensorsCount" Content="SC/RC " HorizontalAlignment="Left" Margin="403,134,0,0" VerticalAlignment="Top" Width="148" Click="ButDllGetSensorsCount_Click" Grid.Column="1"/>
+        <Button x:Name="butDllInitRackAsyncStates" Content="Init Rack Async St" HorizontalAlignment="Left" Margin="569,87,0,0" VerticalAlignment="Top" Width="98" Click="butDllInitRackAsyncStates_Click" Grid.Column="1"/>
+        <Label Content="{Binding MolecuStatus}" HorizontalAlignment="Left" Margin="498,230,0,0" VerticalAlignment="Top" RenderTransformOrigin="-4.224,-0.398" Height="26" Width="100" Grid.Column="1"/>
+        <Button x:Name="readMolecuStatus" Content="Read MolecuStatus" HorizontalAlignment="Left" Margin="559,233,0,0" VerticalAlignment="Top" Width="145" RenderTransformOrigin="0.131,-0.031" Click="readMolecuStatus_Click" Grid.Column="1"/>
+        <Button x:Name="butDllWakeUpLongOp" Content="Wake Up LOP" HorizontalAlignment="Left" Margin="690,12,0,0" VerticalAlignment="Top" Width="98" Click="butDllWakeUpLongOp_Click" Grid.Column="1"/>
+        <Button x:Name="butDllMeasureLongOp" Content="Measure LOP" HorizontalAlignment="Left" Margin="690,39,0,0" VerticalAlignment="Top" Width="98" Click="butDllMeasureLongOp_Click" Grid.Column="1"/>
+        <Button x:Name="butAPIGetMemory" Content="HK Memory" HorizontalAlignment="Left" Margin="690,62,0,0" VerticalAlignment="Top" Width="98" Click="butAPIGetMemory_Click" Grid.Column="1" />
+        <Button x:Name="butAPIGetMemory_Copy" Content="HK Battery" HorizontalAlignment="Left" Margin="690,89,0,0" VerticalAlignment="Top" Width="98" Click="butAPIGetMemory_Copy_Click" Grid.Column="1" />
+        <Button x:Name="butAPIPersistChannelInfo" Content="Perist Info" HorizontalAlignment="Left" Margin="690,112,0,0" VerticalAlignment="Top" Width="98" Click="butAPIPersistChannelInfo_Click" Grid.Column="1"  />
+    </Grid>
+</UserControl>

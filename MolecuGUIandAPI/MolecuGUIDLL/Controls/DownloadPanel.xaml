@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="MolekuGUIDLL.Controls.DownloadPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MolekuGUIDLL.Controls"
+             mc:Ignorable="d" 
+             d:DesignWidth="800" Height="313"
+             DataContext="{Binding MainVM, Source={StaticResource Locator}}" Loaded="UserControl_Loaded" Initialized="UserControl_Initialized">
+    <DockPanel LastChildFill="True" DataContext="{Binding MainVM, Source={StaticResource Locator}}">
+        <Grid Background="#d5d4d5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="621*"/>
+                <ColumnDefinition Width="179*"/>
+            </Grid.ColumnDefinitions>
+            <Label Content="Download" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" FontSize="24" FontFamily="{StaticResource AppHeadline}" Height="38" Width="136"/>
+            <DataGrid x:Name="shwlist" Margin="10,50,10,48" ItemsSource="{Binding RecordingsList}" SelectedItem="{Binding SelectedEntry, Mode=TwoWay}" AutoGenerateColumns="False" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Id" Binding="{Binding Id}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="RecordName" Binding="{Binding RecordName}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="RecordDate" Binding="{Binding RecordDate}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Duration" Binding="{Binding Duration}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Sampling Rate" Binding="{Binding SamplingRate}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="# Sensors" Binding="{Binding RecordInfo}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="FFT" Binding="{Binding StatusFFT}" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Sync" Binding="{Binding SyncStatus}" IsReadOnly="True"/>
+
+
+                    <DataGridTemplateColumn Header="Actions">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Delete" Click="ButtonDeleteRecord_Click" CommandParameter="{Binding Id}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="" Visibility="Hidden">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Erase" Click="ButtonEraseTestRecord_Click" CommandParameter="{Binding Id}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="RecFile" Binding="{Binding RecordFileName}"/>
+                    <DataGridTextColumn Header="RecFile FFT" Binding="{Binding RecordFileNameFFT}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <Label Content="{Binding SelectedEntry.RecordName}" 
+                   Grid.Column="1" Margin="3,22,10,0" VerticalAlignment="Top" RenderTransformOrigin="-0.079,-0.192"
+                   FontWeight="Bold"
+                   />
+            <ScrollViewer Grid.Column="1" Margin="10,55,10,48" Panel.ZIndex="100" VerticalScrollBarVisibility="Auto">
+                <TextBlock x:Name="recordSensorInfo"  HorizontalAlignment="Left"  TextWrapping="Wrap" Text="{Binding SelectedEntry.SensorsInfo}" Width="auto" Foreground="Black" />
+            </ScrollViewer>
+            <Button x:Name="btnDownloadMeasurement" Content="Download Measurement" IsDefault="True" HorizontalAlignment="Right" Width="158" Height="24" VerticalAlignment="Top" Margin="0,18,10,0" Click="btnDownloadMeasurement_Click" />
+            <Button x:Name="btnLoadMeasurement" Content="Load Measurement" IsDefault="True" HorizontalAlignment="Right" Width="131" Height="24" VerticalAlignment="Top" Margin="0,18,286.8,0" Click="btnLoadMeasurement_Click" ToolTip="View predownloaded recording." />
+            <Button x:Name="btnDTI" Content="TI" IsDefault="True" HorizontalAlignment="Right" Width="82" Height="24" VerticalAlignment="Top" Margin="0,18,336,0" Visibility="Hidden" Click="btnDTI_Click"  />
+            <Button x:Name="btnDownloadFFT" Content="Download FFT" IsDefault="True" HorizontalAlignment="Right" Width="109" Height="24" VerticalAlignment="Top" Margin="0,18,172.8,0" Click="btnDownloadMeasurementFFT_Click" />
+            <Button x:Name="btnLoadMeasurementFFT" Content="Load FFT" IsDefault="True" HorizontalAlignment="Right" Width="52" Height="24" VerticalAlignment="Top" Margin="0,18,423,0" Click="btnLoadMeasurementFFT_Click" ToolTip="View predownloaded FFT analysis." />
+            <Button x:Name="btnDownloadMeasurementCustom" Visibility="Hidden" Content="Download (Experimental)" IsDefault="True" HorizontalAlignment="Right" Width="141" Height="24" VerticalAlignment="Top" Margin="0,18,480,0" Click="btnDownloadMeasurementCustom_Click" />
+        </Grid>
+
+
+    </DockPanel>
+</UserControl>

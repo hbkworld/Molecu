@@ -1,0 +1,1 @@
+document.querySelectorAll(".anchor").forEach(t=>{let l=t.parentElement.querySelector("ul");t.addEventListener("click",function(e){t.classList.toggle("active"),l.classList.toggle("show")})});

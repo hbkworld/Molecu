@@ -1,0 +1,70 @@
+name: Publish Documentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Install Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    
+    - name: Install Doxygen
+      run: sudo apt-get install -y doxygen graphviz
+    
+    # Generate Doxygen docs
+    - name: Generate Doxygen Docs
+      run: |
+        cd Python/doxygen
+        doxygen Doxyfile
+    
+    # Build UI bundle
+    - name: Build UI Bundle
+      run: |
+        cd docs/antora-docs/ui
+        npm install
+        npx gulp bundle
+
+    # Generate Antora docs
+    - name: Install Antora Dependencies
+      run: |
+        cd docs/antora-docs
+        npm install
+    
+    - name: Generate Antora Site
+      run: |
+        cd docs/antora-docs
+        npx antora antora-playbook.yml
+    
+    # Merge both into build directory
+    - name: Prepare Deployment
+      run: |
+        mkdir -p build/site
+        cp -r docs/antora-docs/build/site/* build/site/
+        mkdir -p build/site/api
+        cp -r Python/doxygen/build/html/* build/site/api/
+    
+    - name: Upload Artifacts
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: build/site
+    
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4

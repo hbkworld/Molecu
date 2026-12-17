@@ -1,0 +1,102 @@
+= Download
+
+The measurement is split into segments. Downloading is done in two steps, bulk download first, then correction. Where any missing segments are retransmitted until all sensors reach 100% completion.
+
+image::downloading/download.png[Download workflow,375,align="center"]
+
+== Timeseries
+
+IMPORTANT: If you are not continuing from the Recording section, please initialize the gateway and wake up the sensors before proceeding to the next steps.
+
+**1. Go to the `Download` tab**
+
+image::downloading/Screenshot_1.png[image,align="center"]
+
+**2. Select the record by clicking it, then press `Download Measurement`**
+
+image::downloading/Screenshot_2.png[image,align="center"]
+
+This opens the download window.
+
+**3. Press `Download` and enable one of the graphs to visualize the recording**
+
+image::downloading/Screenshot_3.png[image,align="center"]
+
+This starts the bulk download operation, a serial transmission of all samples split into segments.
+
+At the end of this operation, some segments may be missing due to interference from other nearby 2.4GHz devices. Repeat the `Download` operation until every sensor has less than 300 missing segments (`Total:` -  `Seg:` < 300) or the completion is larger than 99% across all sensors.
+
+[NOTE]
+====
+During download, the sensors' white lights switch on and the corresponding gateway channel lights turn green. You can spot missing segments as flickering in the Rx Channels status lights on the front side of the gateway.
+
+image::downloading/gateway_channel_lights.drawio.png[image,width=600,align="left"]
+
+====
+
+image::downloading/Screenshot_4.png[image,align="center"]
+
+In this example, there are 2 segments missing from the first sensor.
+
+**4. Press `Correct`**
+
+The correction operation selectively transmits the missing segments, adding some overhead to the communication compared to `Download`, but making it faster when there are only a few missing segments.
+
+Repeat the correction operation until the completion percentage on all sensors is at 100%.
+
+image::downloading/Screenshot_5.png[image,align="center"]
+
+**5. Press `Save to file`**
+
+image::downloading/Screenshot_6.png[image,align="center"]
+
+The timeseries data is saved as a 58b dataset in a UFF file (`.bunv`). Saved recordings are marked as `OnDisk`, and the file's location is listed in the `RecFile` column. This file can be loaded into BK Connect or MATLAB for further analysis.
+
+image::downloading/step 5 of download timeseries.png[image,align="center"]
+
+[NOTE]
+====
+Before saving to a file data is kept only on RAM, please ensure you've saved to a file.
+====
+
+**6. The record can now be loaded by selecting it in the `Download` tab's list and pressing `Load Measurement`**
+
+image::downloading/Screenshot_15.png[image,align="center"]
+
+== On-board FFT
+
+When `Auto FFT` is enabled, the FFT of the signal is calculated and saved on board after the recording is finished.
+
+Downloading the FFT is similar to downloading the timeseries.
+
+**1. Go to the `Download` tab**
+
+Records with on-board FFT are marked as `Sensor FFT`.
+
+image::downloading/FFT step 1.png[image,align="center"]
+
+**2. Select the record by clicking it, then press `Download FFT`**
+
+image::downloading/Screenshot_11.png[image,align="center"]
+
+This opens the FFT download window.
+
+**3. Press `Download` and enable one of the graphs to visualize the FFT**
+
+image::downloading/Screenshot_12.png[image,align="center"]
+
+In this example, there are no missing segments and we can go straight to saving.
+
+image::downloading/Screenshot_13.png[image,align="center"]
+
+The FFT data is saved as a text file. Its location is listed in the `RecFile FFT` column.
+
+**4. Now the FFT can be loaded by selecting the record on the `Download` tab and pressing `Load FFT`**
+
+The FFT status is changed from `Sensor FFT` to `OnDisk`.
+
+image::downloading/load fft 1.png[image,align="center"]
+
+You can see the saved data by enabling the graphs.
+
+image::downloading/fft load 2.png[image,align="center"]

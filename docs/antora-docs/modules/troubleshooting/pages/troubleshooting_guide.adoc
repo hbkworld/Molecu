@@ -1,0 +1,21 @@
+[#troubleshooting_guide]
+= Troubleshooting Guide
+
+Reported issues and how to tackle them.
+
+* xref:troubleshooting_connection.adoc[Connection loss and slow download speeds]
+** xref:troubleshooting_connection.adoc#expected-download-attempts[Expected download attempts and download times]
+** xref:troubleshooting_connection.adoc#sensor-rf-emission-power[Sensor RF emission power]
+** xref:troubleshooting_connection.adoc#optimal-antenna-alignment[Optimal antenna alignment]
+* xref:troubleshooting_no_data.adoc[Cannot download data]
+** xref:troubleshooting_no_data.adoc#multiple-molecu-instances[Multiple Molecu instances]
+** xref:troubleshooting_no_data.adoc#ethernet-qos-setting[Ethernet connection QoS setting]
+** xref:troubleshooting_no_data.adoc#firewall-blocking[Firewall blocking the Molecu Ethernet data]
+* xref:troubleshooting_adapters_and_hubs.adoc[Issues when using Ethernet adapters and USB hubs]
+** xref:troubleshooting_adapters_and_hubs.adoc#usb-hubs-and-docks[USB hubs and docks]
+** xref:troubleshooting_adapters_and_hubs.adoc#ethernet-adapters-and-docks[Ethernet adapters and docks]
+* xref:manual_ip_configuration.adoc[Configure the Ethernet adapter manually]
+* xref:troubleshooting_gateway_not_detected.adoc[Gateway not detected or no COM port showing up]
+** xref:troubleshooting_gateway_not_detected.adoc#finding-the-com-port[Finding the COM port in Device Manager]
+** xref:troubleshooting_gateway_not_detected.adoc#installing-the-ftdi-vcp-driver[Installing the FTDI VCP driver]
+** xref:troubleshooting_gateway_not_detected.adoc#setting-the-com-port[Setting the COM port manually]

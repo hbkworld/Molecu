@@ -1,0 +1,170 @@
+= Experiencing connection loss or slow download speeds? 
+
+If you experience a lot of missing segments or the sensors' status turns red during download start by checking the quality of the wireless connection.
+
+[#expected-download-attempts]
+== Expected download attempts and download times. 
+
+// image::download_time_vs_duration.png[image,float="right"]
+
+Overlapping signals from nearby Bluetooth or Wi-Fi devices can interfere with the download channels.
+This interference often results in a high transmission failure rate.
+
+IMPORTANT: *Requiring more than two download attempts* to reduce the remaining segments below 400–300 indicates such interference. You can also gauge this by the amount of time taken to download 100% of a measurement.
+
+If it takes more than 2 download attempts to reduce the remaining segments below 400, you can likely reduce the interference by switching the gateway and sensors to a download channel with less traffic, using the `MolecuConfiguration.exe` tool (see <<changing-download-channels,Changing download channels>> below).
+
+The download speed itself is the same for all sampling frequencies, but a lower sampling frequency also means less recorded data on the sensor, so it ends up taking less time to download. For example, 2 download commands for 30-minute measurements at all sampling rates take approximately:
+
+[cols="1,1,1", options="header"]
+|===
+| Sampling Frequency (Sa/s) | Duration (minutes) | Download Time (minutes)
+
+| 4096 | 30 | 30
+| 2048 | 30 | 15
+| 1024 | 30 | 7.5
+| 512  | 30 | 3.75
+|=== 
+
+[NOTE]
+====
+A common instinct when trying to speed up download is to disable some of the sensors but we advise against this since the download process is parallel and on distinct channels for each sensor.  
+====
+
+If: 
+
+* it takes more than two download attempts to reduce the remaining segments below 400–300 
+
+or 
+
+* your download time deviates from the table above
+
+You can improve performance by:
+
+* Raising sensor RF emission power, at the cost of battery life
+
+* Aligning the antenna polarization between the gateway and the sensors
+
+* Changing the sensors' transmission channels to unoccupied frequencies
+
+[#sensor-rf-emission-power]
+== Sensor RF emission power
+
+The sensor RF transmission power is set at 14dBm by default. It is possible to configure it through 🧾`MolekuGUIDLL.exe.config` by incrementing  the 'RECPOWER' field in steps of 1dBm up to a max value of 20dBm. Please keep in mind this reduces battery life. 
+
+[#optimal-antenna-alignment]
+== Optimal antenna alignment
+
+Another way to optimize data transmission is to align the gateway and sensor 2.4GHz antennas. Transmit and receive antennas achieve maximum energy transfer when they are aligned in the same plane, as shown below.
+
+image::troubleshooting/antenna_polarization.light.svg[image,align="center"]
+
+IMPORTANT: Another important factor determining the connection strength is the gateway placement. Pay attention not to obstruct/crowd the antennas by placing them in close proximity (<30cm) to flat surfaces like monitors. 
+
+[#changing-download-channels]
+=== Changing download channels
+
+Any combination of the available 2.4GHz channels can be used as download channels. The configurator lets you pick them from a list or select them randomly, and saves the result to `RackIds.txt` and `SensorIds.txt`.
+
+[tabs]
+====
+MolecuConfiguration::
++
+Run image:setup_guide:MolecuConfiguration.png[,20,20] `MolecuConfiguration.exe` from the installation directory, next to the `cfg` folder. After choosing the gateway type and entering the sensor IDs, go to *Step 3: Gateway Channels*:
++
+* Tick the frequencies you want to use from the list.
+* Or click *Auto-Select Random* to select the required number of channels randomly.
+
+Terminal Configurator::
++
+[source,shell]
+----
+cd Python/configurator
+uv run configure_gateway.py
+----
++
+After choosing the gateway type and entering the sensor IDs, *Step 3* displays a table of the available frequencies:
++
+* Enter the index of the frequency to use for each channel.
+* Or press `Enter` without typing anything to select the remaining channels randomly.
+====
+
+.Manual configuration (click to expand)
+[%collapsible]
+======
+If you prefer to edit the files manually, first choose any combination of the available channels shown below.
+
+image::troubleshooting/2.4GHz freq.jpg[image,align="center"]
+
+Then modify the `RackIds.txt` and `SensorIds.txt` files in the `cfg` folder by assigning a channel frequency to each row.
+
+image::troubleshooting/sensor and rack IDs example.png[image,align="center"]
+
+For example:
+
+[tabs]
+====
+3-Channel::
++
+[source,RackIds.txt]
+----
+#Rack Transceivers Ids v1
+01 00 10 00 00
+02 09 84 00 00
+03 09 88 00 00
+04 09 8C 00 00
+----
+
+7-Channel::
++
+[source,RackIds.txt]
+----
+#Rack Transceivers Ids v1
+01 00 10 00 00
+02 09 84 00 00
+03 09 88 00 00
+04 09 8C 00 00
+05 09 90 00 00
+06 09 94 00 00
+07 09 98 00 00
+08 09 9C 00 00
+----
+====
+
+
+[tabs]
+====
+3-Channel::
++
+[source,SensorIds.txt]
+----
+#Rack Sensors Ids
+# Format II II QQ QQ QQ SS SS
+# II II - sensor id
+# QQ QQ QQ - sensor frequency 
+# SS SS - sensor sensitivity
+
+II II 09 84 00 00 00 F8 
+II II 09 88 00 00 00 F8 
+II II 09 8C 00 00 00 F8 
+----
+7-Channel::
++
+[source,SensorIds.txt]
+----
+#Rack Sensors Ids
+# Format II II QQ QQ QQ SS SS
+# II II - sensor id
+# QQ QQ QQ - sensor frequency 
+# SS SS - sensor sensitivity
+
+II II 09 84 00 00 00 F8 
+II II 09 88 00 00 00 F8 
+II II 09 8C 00 00 00 F8 
+II II 09 90 00 00 00 F8 
+II II 09 94 00 00 00 F8 
+II II 09 98 00 00 00 F8  
+II II 09 9C 00 00 00 F8  
+----
+====
+======

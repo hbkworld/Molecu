@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "MolecuAPINetStd": {
+      "commandName": "Executable",
+      "executablePath": "<REPO_ROOT>\\MolecuGUIandAPI\\MolekuGUIDLL\\bin\\Debug\\MolekuGUIDLL.exe",
+      "workingDirectory": "<REPO_ROOT>\\MolecuGUIandAPI\\Release\\",
+      "nativeDebugging": true
+    }
+  }
+}  

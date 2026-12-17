@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Molecu Python API :: Molecu</title>
+    <link rel="prev" href="SDK_guide.html">
+    <link rel="next" href="SDK_troubleshooting.html">
+    <meta name="generator" content="Antora 3.2.1">
+    <script>
+!function (navWidth) {
+  if (navWidth) document.documentElement.style.setProperty('--nav-width', `${navWidth}px`)
+}(localStorage && localStorage.getItem('nav-width'))
+    </script>
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/search.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/page-search.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/asciidoctor-tabs.css">
+
+    <meta name="antora-ui-version" content="e250f1b89401a626d8b74257bb92de420262c585"> 
+    <meta name="version" content="1.4.2">
+    <meta name="component" content="molecu">
+    <meta name="latest-version" content="false">
+    <link rel="icon" href="../../../_/img/favicon.ico" type="image/vnd.microsoft.icon">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="../introduction.html">
+            <img id="bblogo" class="block" src="../../../_/img/HBK_New_Logo.svg" alt="Molecu">
+        </a>
+            <div class="navbar-item search hide-for-print">
+                <input id="search-input" type="text" placeholder="Search the docs">
+            </div>
+        <script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="molecu" data-version="1.4.2">
+  <aside class="nav">
+    <div class="panels">
+      <div class="nav-panel-menu is-active" data-panel="menu">
+        <nav class="nav-menu">
+<div class="context">
+  <span class="title">Molecu - Documentation</span>
+  <span class="version">1.4.2</span>
+  <button class="browse-version" id="browse-version">
+    <svg
+      height="24px"
+      id="Layer_1"
+      style="enable-background:new 0 0 512 512;"
+      version="1.1"
+      viewBox="0 0 512 512"
+      width="24px"
+      xml:space="preserve"
+    ><g><path
+          d="M256,224c-17.7,0-32,14.3-32,32s14.3,32,32,32c17.7,0,32-14.3,32-32S273.7,224,256,224L256,224z"
+        ></path><path
+          d="M128.4,224c-17.7,0-32,14.3-32,32s14.3,32,32,32c17.7,0,32-14.3,32-32S146,224,128.4,224L128.4,224z"
+        ></path><path
+          d="M384,224c-17.7,0-32,14.3-32,32s14.3,32,32,32s32-14.3,32-32S401.7,224,384,224L384,224z"
+        ></path></g></svg>
+  </button>
+  </div><ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link page"  href="../overview/overview.html"><strong>System Overview</strong></a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../overview/hardware.html">Hardware</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../overview/software.html">Software</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link page"  href="../setup_guide/setup.html"><strong>Quickstart Guide</strong></a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link page"  href="../user_guide/GUI_guide.html"><strong>GUI User Guide</strong></a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/hardware_setup.html">Hardware Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/measurement_setup.html">Measurement Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/record.html">Record</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/downloading.html">Download</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/monitor.html">Monitor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/maintenance.html">Maintenance</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link page"  href="SDK_guide.html"><strong>SDK</strong></a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link page"  href="Python_API.html">Molecu Python API</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="SDK_troubleshooting.html">Troubleshooting</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link page"  href="../maintenance_and_storage/maintenance_and_storage.html"><strong>Maintenance and Storage</strong></a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting.html"><strong>Troubleshooting</strong></a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting_guide.html">Troubleshooting Guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting_connection.html">Connection loss and slow download speeds</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting_no_data.html">Cannot download data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting_adapters_and_hubs.html">Issues when using Ethernet adapters and USB hubs</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link page"  href="../troubleshooting/manual_ip_configuration.html">Configure the Ethernet adapter manually</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting_gateway_not_detected.html">Gateway not detected or no COM port showing up</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../troubleshooting/repair_and_calibration.html">Repair and Calibration</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link page"  href="../parts_and_configurations/parts_and_configurations.html"><strong>Parts and Configurations</strong></a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link page"  href="../specifications/specifications.html"><strong>Specifications</strong></a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link page"  href="../FAQ/FAQ.html"><strong>Frequently Asked Questions (FAQ)</strong></a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link page"  href="../safety/safety.html"><strong>Safety Information</strong></a>
+  </li>
+</ul>
+  </li>
+</ul>
+          <div class="toggle-sm">
+            <button id="nav-toggle-2" class="nav-toggle"></button>
+          </div>
+        </nav>
+      </div>
+      <div class="nav-collapse">
+        <button id="nav-collapse-toggle"><span></span></button>        
+      </div>
+    </div>
+    <div class="nav-resize"></div>
+  </aside>
+</div>
+<script>
+!function (sidebar) {
+  if (sidebar) {
+    document.body.classList.add('nav-sm')
+  }
+}(localStorage && localStorage.getItem('sidebar') === 'close')
+</script><main class="article">
+<div class="toolbar" role="navigation">
+  <button id="nav-toggle-1" class="nav-toggle"></button>
+</div>
+  <div class="content">
+<aside class="sidebar">
+  <div class="content">
+    <div
+      class="toc"
+      data-title="Molecu Python API"
+      data-levels="3"
+    >
+      <div class="toc-menu"></div>
+    </div>
+    <div class="sidebar-links">
+        <a href="https://github.com/hbkworld/Molecu" title="GitHub">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="512px"
+            id="Layer_1"
+            version="1.1"
+            viewBox="0 0 512 512"
+            width="512px"
+          ><style type="text/css"><![CDATA[
+              .st0{fill-rule:evenodd;clip-rule:evenodd;} ]]></style><g><path
+                class="st0"
+                d="M256,32C132.3,32,32,134.8,32,261.7c0,101.5,64.2,187.5,153.2,217.9c11.2,2.1,15.3-5,15.3-11.1   c0-5.5-0.2-19.9-0.3-39.1c-62.3,13.9-75.5-30.8-75.5-30.8c-10.2-26.5-24.9-33.6-24.9-33.6c-20.3-14.3,1.5-14,1.5-14   c22.5,1.6,34.3,23.7,34.3,23.7c20,35.1,52.4,25,65.2,19.1c2-14.8,7.8-25,14.2-30.7c-49.7-5.8-102-25.5-102-113.5   c0-25.1,8.7-45.6,23-61.6c-2.3-5.8-10-29.2,2.2-60.8c0,0,18.8-6.2,61.6,23.5c17.9-5.1,37-7.6,56.1-7.7c19,0.1,38.2,2.6,56.1,7.7   c42.8-29.7,61.5-23.5,61.5-23.5c12.2,31.6,4.5,55,2.2,60.8c14.3,16.1,23,36.6,23,61.6c0,88.2-52.4,107.6-102.3,113.3   c8,7.1,15.2,21.1,15.2,42.5c0,30.7-0.3,55.5-0.3,63c0,6.1,4,13.3,15.4,11C415.9,449.1,480,363.1,480,261.7   C480,134.8,379.7,32,256,32z"
+              ></path></g></svg>
+          GitHub Project
+        </a>
+    </div>
+  </div>
+</aside>
+<article class="doc">
+<div class="breadcrumbs-container">
+  <nav class="breadcrumbs" aria-label="breadcrumbs">
+    <ul>
+      <li><a href="../introduction.html">Molecu - Documentation</a></li>
+      <li><a href="SDK_guide.html"><strong>SDK</strong></a></li>
+      <li><a href="Python_API.html">Molecu Python API</a></li>
+    </ul>
+  </nav>
+</div><h1 id="page-title" class="page">Molecu Python API</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Python API is an open-source wrapper around MolecuLib. It provides the same capabilities as the GUI, plus:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Batch download of multiple recordings</p>
+</li>
+<li>
+<p>Export of timeseries data to CSV</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Start with <code>07 Full Workflow.py</code>. It runs the complete measurement cycle: connect, wake sensors, record, download, plot, and export to CSV.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_getting_started"><a class="anchor" href="#_getting_started"></a>Getting Started</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This guide assumes you have completed the SDK path of the Quickstart.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+Use an IDE such as Visual Studio Code and open the cloned repository there.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Use uv or pip to manage the Python dependencies. uv is recommended.</p>
+</div>
+<div id="_tabs_1" class="openblock tabs is-sync is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="_tabs_1_uv" class="tab">
+<p>uv</p>
+</li>
+<li id="_tabs_1_pip" class="tab">
+<p>pip</p>
+</li>
+</ul>
+</div>
+<div id="_tabs_1_uv--panel" class="tabpanel" aria-labelledby="_tabs_1_uv">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Install uv using PowerShell (<a href="https://docs.astral.sh/uv/getting-started/installation/#__tabbed_1_2" class="bare">https://docs.astral.sh/uv/getting-started/installation/#__tabbed_1_2</a>)</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-PowerShell hljs" data-lang="PowerShell">powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Navigate to the <code>Python</code> folder in the repository</p>
+</li>
+<li>
+<p>Right click and select <code>Open in Terminal</code></p>
+</li>
+<li>
+<p>Run the examples:</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If Windows blocked <code>MolecuAPINetStd.dll</code> when you downloaded it through the browser, the examples fail with a <code>NotSupportedException</code>. To unblock it, see <a href="SDK_troubleshooting.html#_exception_when_loading_the_dll" class="xref page">Exception when loading the DLL</a>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Full workflow:</strong> Run everything in one script:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-Terminal hljs" data-lang="Terminal">uv run '07 Full Workflow.py'</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Step-by-step:</strong> Run individual scripts in order:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-Terminal hljs" data-lang="Terminal">uv run '01 Housekeeping.py'
+uv run '02 Record.py'
+uv run '03 Download.py'
+# ...</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div id="_tabs_1_pip--panel" class="tabpanel" aria-labelledby="_tabs_1_pip">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Install a supported Python version (see <code>Python/pyproject.toml</code> for supported range): <a href="https://www.python.org/downloads/" class="bare">https://www.python.org/downloads/</a></p>
+</li>
+<li>
+<p>Launch a terminal and navigate to the <code>Python</code> folder in the repository</p>
+</li>
+<li>
+<p>Create a new virtual environment. Make sure <code>python</code> refers to a supported version by running <code>python --version</code>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">python -m venv .venv</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>or</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">/yourpath/Python/Python311/python.exe -m venv .venv</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Activate the virtual environment:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">.venv\Scripts\Activate.ps1</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Install the package in editable mode:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">pip install -e .</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Run the examples:</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If Windows blocked <code>MolecuAPINetStd.dll</code> when you downloaded it through the browser, the examples fail with a <code>NotSupportedException</code>. To unblock it, see <a href="SDK_troubleshooting.html#_exception_when_loading_the_dll" class="xref page">Exception when loading the DLL</a>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Full workflow:</strong> Run everything in one script:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">python '07 Full Workflow.py'</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Step-by-step:</strong> Run individual scripts in order:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">python '01 Housekeeping.py'
+python '02 Record.py'
+python '03 Download.py'
+# ...</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_next"><a class="anchor" href="#_next"></a>Next</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="SDK_troubleshooting.html" class="xref page"><strong>Troubleshooting</strong></a> Resolve DLL loading and network problems.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="SDK_guide.html"><strong>SDK</strong></a></span>
+  <span class="next"><a href="SDK_troubleshooting.html">Troubleshooting</a></span>
+</nav>
+</article>  </div>
+</main>
+<div class="modal micromodal-slide" id="modal-versions" aria-hidden="true">
+    <div class="modal__overlay" tabindex="-1" data-micromodal-close>
+        <div class="modal__container" role="dialog" aria-modal="true">
+            <main class="modal__content" id="modal-versions-content">
+              <button data-micromodal-close class="modal-versions-close">
+                <svg width="28px" height="28px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><style>.cls-1h{fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round;stroke-width:2px;}</style></defs><title/><g id="cross"><line class="cls-1h" x1="7" x2="25" y1="7" y2="25"/><line class="cls-1h" x1="7" x2="25" y1="25" y2="7"/></g></svg>
+              </button>
+              <div class="colset">
+                <div class="col-left">
+
+                  <ul class="nav-versions">
+                      <li class="component">
+                        <div>
+                          <a class="title" href="../introduction.html">Molecu - Documentation</a>
+                        </div>                        <div class="version-item is-active">
+                          <div>
+                            <button class="version-toggle" type="button">
+                              <span></span>
+                              Stable
+                            </button>
+                          </div>
+                          <ul class="versions">
+  <li class="version">
+    <a href="../introduction.html">
+      1.4.2
+    </a>
+  </li>
+</ul>                        </div>
+                        
+                      </li>
+                  </ul>
+                </div>
+                <div class="col-right">
+                </div>
+              </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+</div>
+<script src="../../../_/js/vendor/import.js"></script>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script async src="../../../_/js/vendor/asciidoctor-tabs.js" data-sync-storage-key="docs:preferred-tab"></script>
+  </body>
+</html>

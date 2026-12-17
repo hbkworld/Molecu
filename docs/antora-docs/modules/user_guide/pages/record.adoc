@@ -1,0 +1,63 @@
+= Record
+
+[NOTE]
+====
+Sensor info (battery, memory free, temperature) is updated on Wake Up. Please ensure there's enough memory and battery before starting the measurement.
+====
+
+[WARNING]
+====
+If an accelerometer's memory becomes full during a recording, all data on that accelerometer is lost, including its previous recordings. See the xref:FAQ:FAQ.adoc#_how_much_of_the_memory_is_used_for_a_given_recording_duration[memory usage table] to calculate the memory required.
+====
+
+Pay attention to any red lights on the Status column. Red sensors might have no battery or be out of range.
+
+image::recording/Screenshot_6.png[image,align="center"]
+
+**7. Set the recording's name**
+
+image::recording/Screenshot_9.png[image,align="center"]
+
+**8. Mount the sensors and press `Arm`**
+
+Arming prepares the sensors for recording.
+
+Check the sensor status on the GUI for any red sensors, signifying very low battery or loss of connection.
+
+image::recording/Screenshot_10.png[image,align="center"]
+
+Armed sensors have the light on the right of the type-C port turn green.
+
+image::recording/sensor_green_Rx_light.drawio.svg[image,align="left"]
+
+[TIP]
+====
+`Disarm` releases the sensors and lets you reconfigure the Sampling Rate, Record Length, Auto FFT and the Recording Name.
+====
+
+**9. Press `Start`**
+
+image::recording/Screenshot_11.png[image,align="center"]
+
+During the recording the light on the left of the type-C port turns white. 
+
+image::recording/sensor_white_Tx_light.drawio.svg[image,align="left"]
+
+Upon successfully finishing a measurement, the sensors send a completion response to the gateway which marks the lights on the Status column green.
+
+[WARNING]
+====
+A recording cannot be interrupted wirelessly. Connecting an accelerometer to the charging case cancels the recording on that accelerometer: it will have no data from this recording, while its previous recordings are not affected.
+====
+
+[NOTE]
+====
+In case the sensor is out of range at the end of the measurement, it will be marked with a red GUI status light. The recording can still be downloaded, provided that the sensor was not reset or shut down during the measurement. This means the accelerometers can also be used as a logger, requiring no active connection to the gateway after the start of the measurement. 
+====
+
+[NOTE]
+====
+`Arm` and `Start` are separate to ensure sample synchronization and the shortest possible delay when starting the recording.
+====
+
+Next you can go ahead and download this recording.

@@ -1,0 +1,27 @@
+= Safety Information
+
+This section provides a summary of general safety precautions that must be understood and applied during operation and maintenance of components in the HBK Molecu wireless vibration system. Throughout the manual, ANSI Z535 standard safety symbols are used to indicate a process or component that requires cautionary measures.
+
+== Child Safety
+
+This equipment is not suitable for use in locations where children are likely to be present.
+
+== Powering the Sensor
+
+The sensor is powered by one embedded 120 mAh / 0.43 Wh rechargeable LiPol battery (MD-1654). The batteries can ONLY be recharged with the charging box.
+
+Sensor battery life is highly dependent on the operational parameters such as sample mode and rate. More active channels and higher sample rates equate to decreased battery life.
+
+image::warning.png[align="left"]
+
+The Molecu sensor contains internal, rechargeable LiPol battery (MD-1654). Do not disassemble, short circuit, crush, puncture, or otherwise misuse the sensor.
+
+Do not attempt to recharge the batteries with a cable via USB-C connector of the sensor.
+
+Do not expose to water.
+
+Disposal is subject to EU and local laws.
+
+== Disposal and Recycling
+
+The Molecu sensor contains embedded battery, printed circuit boards, and electronic components. These items are known to contain toxic chemicals and heavy metals that are harmful to humans health and the environment. Disposal is subject to EU and local laws. Do not discard the device in the trash. Follow proper electronic and battery waste disposal protocol, as dictated by EU and local authorities.

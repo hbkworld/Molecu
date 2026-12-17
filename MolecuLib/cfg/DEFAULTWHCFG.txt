@@ -1,0 +1,7 @@
+# HW Configuration File
+RECPOWER=14
+RTPOWER=14
+FQLIST=512,1024,2048,4096
+
+
+

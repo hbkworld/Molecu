@@ -1,0 +1,469 @@
+= Frequently Asked Questions (FAQ)
+
+[#faq-index]
+* <<_general,General>>
+* <<_battery,Battery>>
+* <<_charging,Charging>>
+* <<_status_lights,Status lights>>
+* <<_memory_and_storage,Memory and storage>>
+* <<_sensitivity_and_signal,Sensitivity and signal>>
+* <<_synchronization,Synchronization>>
+* <<_data_and_metadata,Data and metadata>>
+* <<_recording_and_monitoring,Recording and monitoring>>
+* <<_connection_and_download,Connection and download>>
+* <<_calibration,Calibration>>
+* <<_maintenance_and_repair,Maintenance and repair>>
+
+== General
+
+=== How many sensors can be used?
+
+Up to 7 sensors can be used simultaneously on a 7-channel system, or up to 3 on a 3-channel system.
+
+=== Is the GUI maintained by HBK?
+
+No, the GUI is provided open-source as a proof of concept.
+
+=== Are the accelerometers waterproof?
+
+No, the accelerometers are not rated for water or dust ingress protection. When using the sensors in wet or dirty environments it is recommended to cover the type-C side of the accelerometer to reduce the risk of damaging the electronics or the connector.
+
+<<faq-index,↑ Back to the top>>
+
+
+== Battery
+
+=== How long does the battery last?
+
+Each sensor has a 120 mAh battery. How long it lasts depends on how the sensor is used.
+
+*Short recording and download.* Recording a one-minute measurement at 4096 Sa/s and downloading it, again and again, drains 50% of the battery in about 4 hours.
+
+*Recording only.* At 4096 Sa/s, a fully charged sensor can record for about 6 hours without downloading. Consumption is not strongly affected by sampling rate. 
+
+*Downloading only.* A fully charged sensor can download for about 2 hours.
+
+[NOTE]
+====
+Calculating the FFT and transmitting data use the most power. At 4096 Sa/s, a 10-minute recording with on-board FFT consumes roughly 3.5x the battery of the same recording without FFT, and the recording-only figure above is for recordings without it. See <<_how_much_battery_is_consumed_after_10_minutes_of_recording>>.
+
+Environmental conditions and charge and discharge cycles reduce the battery capacity, so the battery life gets shorter.
+====
+
+=== How much battery is consumed after 10 minutes of recording?
+
+Recording for 10 minutes consumes roughly 3-6% of the battery.
+
+=== What happens if the battery runs out during a recording?
+
+The recording is lost completely. Other recordings on the sensor are not affected.
+
+=== How much battery is consumed after downloading a 10-minute 4096 Sa/s recording?
+
+Downloading and correcting a 10-minute 4096 Sa/s recording consumes roughly 10% of the battery per sensor. This figure can vary with wireless conditions, since more download/correction attempts consume more battery. See <<_how_long_does_it_take_to_download_my_measurement>> above.
+
+=== What happens after battery end of life?
+
+The battery reaches its end of life after 500 charge cycles, when its capacity has dropped to about 80% of the original. From then on the sensor runs for noticeably shorter periods per charge.
+
+=== Can the battery be replaced?
+
+No. The battery is permanently attached to the enclosure and cannot be serviced separately. See <<_what_happens_after_battery_end_of_life>>.
+
+<<faq-index,↑ Back to the top>>
+
+
+== Charging
+
+=== How long does it take to charge the sensors?
+
+Charging a fully drained sensor to 100% takes approximately 1 hour and 12 minutes. When the sensor is fully charged, the LED indicator of the charging case turns off. See xref:overview:hardware.adoc[Hardware] for details.
+
+=== Can the sensors be powered by a USB cable?
+
+No, the sensors can only be charged using the accompanying charging case. 
+
+WARNING: Do not connect the sensor to a USB cable or any other power source via its USB-C port. This will cause irreversible damage. Only charge the sensors in the accompanying charging case.
+
+=== Can a power bank be used?
+
+No.
+
+WARNING: Do not connect the sensor to a conventional power bank via its USB-C port. This will cause irreversible damage. Only connect the sensors to the accompanying charging case.
+
+<<faq-index,↑ Back to the top>>
+
+
+== Status lights
+
+[#LEDs]
+=== What do the sensor lights mean?
+
+The two LEDs next to the type-C port signify the sensor status.
+
+image::sensor_light.drawio.svg[image,align="left"]
+
+[cols="1,1"]
+|===
+|LED indicator |State
+
+|Blinking green every 10s
+|Sleep mode: In this mode the sensor keeps all the peripherals are disconnected. The sensor polls the RF network every 10 seconds, checking if a wake-up command is available from the gateway. See xref:user_guide:measurement_setup.adoc[Measurement Setup].
+
+|Blinking green every 1s
+|Awake: This mode is used for command and accknowledgement communication between the sensor and gateway. The sensor polls the RF network many times per second checking if there are any command messages from the gateway and responds with an acknowledgement after receiving/completing the command. See xref:user_guide:measurement_setup.adoc[Measurement Setup].
+
+|Single green blink
+|Receiving commands/data: The sensor is receiving a command.
+
+|Single white blink
+|Transmitting acknowledgement/data: The sensor is communicating the succesful completion of an operation or sharing battery/status data.
+
+|Constant green
+|The sensor is Armed. See xref:user_guide:record.adoc[Record].
+
+|Constant white
+|Record mode: The sensor is sampling/calculating FFT and the results are stored in the Flash memory. See xref:user_guide:record.adoc[Record].
+
+|Constant white
+|Download mode: The sensor is transmitting the recording in segments. See xref:user_guide:downloading.adoc[Download].
+
+|Fast blinking white
+|Correct mode: The sensor is receiving the list of segments missing from the SDK.
+|===
+
+=== What do the gateway lights mean?
+
+image::gateway_channel_lights_gray.drawio.png[image,width=238,align="left"]
+
+[cols="1,1"]
+|===
+|LED indicator |Gateway state
+
+|Tx 1 — blinking white
+|The gateway is transmitting commands.
+
+|Rx 1 — blinking green
+|The gateway is receiving sensor acknowledgement/status
+
+|Rx 1-8 — constant green
+|The gateway is receiving data segments
+
+|Rx 1-8 — fast blinking green
+|The gateway is transmitting the list of missing segments
+|===
+
+<<faq-index,↑ Back to the top>>
+
+
+== Memory and storage
+
+=== How big is the memory embedded inside the sensor?
+
+Each sensor has either 2 gigabit (Gb) or 1 gigabit (Gb) of onboard flash memory for storing recordings. The memory size of each sensor can be seen in the Python API.
+
+=== What is the maximum recording duration for the accelerometers?
+
+The maximum recording duration is limited by the sensor's onboard memory and battery. Select the memory size of your sensors:
+
+[tabs]
+====
+2 Gb::
++
+[cols="1,1,1", options="header"]
+|===
+| Sampling Frequency (Sa/s) | Maximum duration (minutes) | Maximum duration (hours)
+
+| 4096 | 169.5 | 2 h 50 min
+| 2048 | 339   | 5 h 39 min
+| 1024 | 678   | 11 h 18 min †
+| 512  | 1356  | 22 h 36 min †
+|===
++
+† The battery is a limiting factor for durations above about 6 hours. A fully charged sensor can record for about 6 hours. See <<_how_long_does_the_battery_last>>.
+
+1 Gb::
++
+[cols="1,1,1", options="header"]
+|===
+| Sampling Frequency (Sa/s) | Maximum duration (minutes) | Maximum duration (hours)
+
+| 4096 | 84.7  | 1 h 25 min
+| 2048 | 169.5 | 2 h 50 min
+| 1024 | 339   | 5 h 39 min
+| 512  | 678   | 11 h 18 min †
+|===
++
+† The battery is a limiting factor for durations above about 6 hours. A fully charged sensor can record for about 6 hours. See <<_how_long_does_the_battery_last>>.
+====
+
+[NOTE]
+====
+At 4096 Sa/s, the maximum recording of 2 h 50 min takes about as long to download, and a fully charged sensor downloads for only about 2 hours (see <<_how_long_does_the_battery_last>>). The battery cannot last for the expected 2 downloads and the corrections after them.
+====
+
+[TIP]
+====
+The recording can still be downloaded by recharging the sensors in between downloads. Take care not to close the API or GUI session, or the download window, while recharging. The whole measurement must be downloaded within a single session. Resuming a download from disk is not currently supported, so if the session ends before the download finishes, it must be restarted from 0%.
+====
+
+=== How much of the memory is used for a given recording duration?
+
+The table below shows the amount and percentage of a single sensor's memory used for common recording durations:
+
+[cols="1,1,1,1,1,1,1", options="header"]
+|===
+| Sampling Frequency (Sa/s) | 1 minute | 5 minutes | 15 minutes | 30 minutes | 1 hour | 2 hours
+
+| 4096 | 11.8 Mb (0.6%) | 59.0 Mb (2.9%) | 176.9 Mb (8.8%) | 353.8 Mb (17.7%) | 707.6 Mb (35.4%) | 1415.2 Mb (70.8%)
+| 2048 | 5.9 Mb (0.3%) | 29.5 Mb (1.5%) | 88.5 Mb (4.4%) | 176.9 Mb (8.8%) | 353.8 Mb (17.7%) | 707.6 Mb (35.4%)
+| 1024 | 3.0 Mb (0.1%) | 14.8 Mb (0.7%) | 44.3 Mb (2.2%) | 88.5 Mb (4.4%) | 176.9 Mb (8.8%) | 353.8 Mb (17.7%)
+| 512  | 1.5 Mb (0.1%) | 7.4 Mb (0.4%) | 22.1 Mb (1.1%) | 44.3 Mb (2.2%) | 88.5 Mb (4.4%) | 176.9 Mb (8.8%)
+|===
+
+=== What happens if a sensor's memory becomes completely full during a recording?
+
+WARNING: All data on the accelerometer is lost, including its previous recordings. This only affects accelerometers that reach 0% free memory. Accelerometers that still have some free memory left after the recording are unaffected and can still be downloaded normally.
+
+[IMPORTANT]
+====
+Before starting a recording, make sure every sensor has enough free memory:
+
+. Find the percentage of memory used for your sampling frequency and recording duration in the <<_how_much_of_the_memory_is_used_for_a_given_recording_duration,memory usage table>> above.
+. Compare it with the free memory (%) of each sensor, shown in the GUI after Wake Up.
+. If the free memory is not larger than the required percentage, erase the sensor's memory. See xref:user_guide:maintenance.adoc[Maintenance] for the procedure.
+====
+
+<<faq-index,↑ Back to the top>>
+
+
+== Sensitivity and signal
+
+=== Can the sensitivity of an accelerometer be configured?
+
+Not directly. The accelerometer can be recalibrated using Earth's gravity at HBK, but the MEMS sensing component itself cannot be changed. If a different sensitivity range is required, choose one of the other Molecu sensor types (±50 g, ±100 g, ±200 g, or ±500 g).
+
+=== Is the sensor 16-bit or 24-bit?
+
+The accelerometer signal is digitized with a 16-bit A/D converter, regardless of the sensor's sensitivity range.
+
+=== What does the sensitivity range mean?
+
+Sensitivity is expressed as LSB/g: the number of digital counts (Least Significant Bits) the A/D converter outputs per g of acceleration. Every sensor type uses the same 16-bit converter, so a wider range spreads the same number of counts over a larger span of accelerations.
+
+A higher LSB/g value means finer resolution, but the sensor saturates at lower accelerations. A lower LSB/g value means coarser resolution, but a wider measurable range.
+
+Choose a lower-range sensor (e.g., ±50 g) for small vibrations, where resolution matters. Choose a higher-range sensor (e.g., ±500 g) for shocks or large accelerations that would saturate a lower-range sensor.
+
+=== How is digital sensitivity managed and documented?
+
+Each channel's sensitivity is saved onboard the sensor's flash memory and transmitted wirelessly during the wake-up command. The values (in LSB/g) are shown per channel in the Sensitivity column of the Maintenance tab.
+
+image::user_guide:maintenance/Screenshot_1.png[Sensitivity column in the Maintenance tab,align="left"]
+
+=== Why does the signal show a 180 degree phase difference to the accelerometer's acceleration?
+
+Acceleration in the positive direction of the axes marked on the accelerometer produces a negative signal. This is the convention followed by Molecu accelerometers.
+
+WARNING: In operational modal analysis (OMA), the mode shapes depend on the relative sign between the channels. All Molecu accelerometers follow the same convention, so they are consistent with each other.
+
+<<faq-index,↑ Back to the top>>
+
+
+== Synchronization
+
+=== Can Molecu accelerometers be synchronized with other systems?
+
+Yes, the start of a recording can be scripted with the xref:SDK:Python_API.adoc[Molecu Python API], for example from the same script or computer that triggers the other system. However, the resulting synchronization will not be as tight as the synchronization between the Molecu accelerometers themselves (see <<_how_closely_are_the_accelerometers_synchronized_with_each_other>>), for the reasons below.
+
+[WARNING]
+====
+When armed, the sensors start recording as soon as they receive the wireless Start command. The computer and the operating system add a delay before the command reaches the sensors, roughly up to a few hundred milliseconds. The delay depends on the load and hardware of the computer.
+
+The synchronization guarantee of Molecu applies only between its own sensors, not to this delay. For tighter synchronization with other systems, align the datasets in post-processing, for example with cross-correlation or a shared reference event (such as an impulse or trigger pulse) present in both recordings.
+====
+
+=== How closely are the accelerometers synchronized with each other?
+
+The accelerometers are synchronized within ±10 μs at 4096 Sa/s for 3 minutes. The synchronization drift is one sample duration (244 μs at 4096 Sa/s). See xref:specifications:specifications.adoc[Specifications] for the full list of parameters.
+
+<<faq-index,↑ Back to the top>>
+
+
+== Data and metadata
+
+=== How many megabytes (MB) is the measurement?
+
+The sizes below are for triaxial data, the x, y and z axes of each sensor.
+
+[cols="1,1,1", options="header"]
+|===
+| Sampling Frequency (Sa/s) | Size for 1 minute, 7 sensors (MB) | Size for 1 minute, 1 sensor (MB)
+
+| 4096 | 19.7 | 2.8
+| 2048 | 9.8  | 1.4
+| 1024 | 4.9  | 0.7
+| 512  | 2.4  | 0.35
+|===
+
+[NOTE]
+====
+Multiply your target duration with the relevant size to estimate the size of the resulting recording.
+
+These sizes reflect the exported uff58 file. The data stored on the sensor's onboard flash memory may occupy a slightly different amount of space due to file-format overhead (headers, timestamps, metadata) not present in the raw recording. See <<_how_much_of_the_memory_is_used_for_a_given_recording_duration,onboard memory usage>> for the sensor-side sizes.
+====
+
+TIP: 1 MB (megabyte) is 8 Mb (megabit). Recording sizes here are in MB, while the <<_how_much_of_the_memory_is_used_for_a_given_recording_duration,sensor memory sizes>> in this FAQ are in Mb.
+
+=== Can I migrate or backup my data?
+
+Yes, you can copy and backup or replace the configuration folder, database and saved files to a new version or another computer.
+
+**1. First navigate to the installation folder and copy the following files:**
+
+. 📁 `cfg` - configuration files (RackIds, SensorIds, ...)
+
+. 📁 `logs` - saved timeseries and FFTs
+
+. The two database files `sensordataLiteDB_v05.db` and `sensordataLiteDB_v05-log.db`
+
+
+**2. Paste all 4 of them to the new Molecu version's installation folder or the installation folder of another computer.**
+
+WARNING: The IPv4 network configuration is not copied over. On the new computer, the GUI and the Python API set it up the first time you connect. Otherwise, see xref:troubleshooting:manual_ip_configuration.adoc[Configure the Ethernet adapter manually].
+
+=== How can the sensors be named?
+
+The Molecu API and GUI provide 3 editable fields per sensor (Label, Node, Orientation). However, the sensor IDs themselves cannot be changed.
+
+image::user_guide:recording/Editable fields.png[Editable fields,align="left"]
+
+WARNING: These fields only exist in the Molecu software. They are not saved to the uff file and are not yet loaded in BK Connect.
+
+=== Why does the saved file name show a different time than my recording?
+
+The date and time in the name of a saved file (`.bunv` timeseries or FFT text file) is when the file was downloaded and saved to disk, not when the recording was made. If you download a measurement hours or days after recording it, the file name shows the download time.
+
+The recording start time is stored separately with each measurement:
+
+* *GUI*: the `RecordDate` column in the Download panel.
+* *SDK*: the `RecordingDate` property of the recording.
+* *Python API*: `measurement.RecordingDate`, for example:
++
+[source,python]
+----
+recording_date = measurement.RecordingDate.ToString("yyyy-MM-dd HH:mm:ss")
+print(f"{recording_date} {measurement.TestFileName}")
+----
+
+TIP: Use `RecordingDate` rather than the file name when you sort or match measurements by time.
+
+<<faq-index,↑ Back to the top>>
+
+
+== Recording and monitoring
+
+=== Is the data lost when the sensor is interrupted while measuring?
+
+Yes, but only the recording in progress on that accelerometer. Earlier recordings are not affected.
+
+A measurement can only be interrupted by connecting the accelerometer to the charging case. Losing the wireless connection does not interrupt it. See <<_what_happens_if_the_connection_is_lost_during_a_measurement>>.
+
+=== Does the sensor stream data when in "Monitoring"?
+
+Yes, it packages samples into segments and streams them live. However, this is only possible at the lowest sampling rate, 512 Sa/s.
+
+NOTE: Streamed data is saved, but it may be incomplete since some segments can be missing. Streaming is intended for live monitoring, not lossless data acquisition. Use a recording and download for complete data. See xref:user_guide:monitor.adoc[Monitor] for details.
+
+<<faq-index,↑ Back to the top>>
+
+
+== Connection and download
+
+=== What is the download speed?
+
+The baudrate of each download channel is 1.4Mbit/s but due to memory access and processing delays the download speed is close to 700 kbit/s. 
+
+=== How long does it take to download my measurement?
+
+With a good connection, a download takes at most 2 attempts. Under these normal conditions, 2 attempts are enough to bring every sensor's remaining segments below 400. Needing more than 2 attempts indicates interference from the environment or other devices operating in 2.4GHz (see xref:troubleshooting:troubleshooting_connection.adoc#expected-download-attempts[Expected download attempts and download times] for tips on speeding up a slow download). Assuming 2 attempts, the download times are:
+
+[cols="1,1,1", options="header"]
+|===
+| Sampling Frequency (Sa/s) | Duration (minutes) | Download Time (minutes)
+
+| 4096 | 15 | 15.0
+| 2048 | 15 | 7.5
+| 1024 | 15 | 3.75
+| 512  | 15 | 1.9
+|===
+
+[NOTE]
+====
+This table is indicative. Download times may vary depending on the environment.
+====
+
+=== What happens if the connection is lost during a download?
+
+The segments already received are kept in the session and can be saved to disk. To resume the download, keep the download window open and wake the sensors up again to restore the connection.
+
+=== What happens if the connection is lost during a measurement?
+
+Sensors operate autonomously once recording starts, so losing the wireless connection during a measurement does *not* affect it. Data continues to be recorded to the sensor's memory as configured, and the connection is only needed again for download. See <<_is_the_data_lost_when_the_sensor_is_interrupted_while_measuring>> above for interruptions.
+
+=== Why are the GUI graphs disabled by default?
+
+Even a 30 minute recording at 4096Sa/s results to 590MB of data. Based on the available resources (RAM memory, CPU), the open source graphing component of the GUI starts blocking the rest of the application. 
+
+When using the GUI it is advised to keep all graphs disabled to download longer measurements without interruptions.
+
+<<faq-index,↑ Back to the top>>
+
+
+== Calibration
+
+=== How are the accelerometers calibrated?
+
+Since the sensing element is a MEMS device, each accelerometer's sensitivity is measured using Earth's gravity at the production facility. The sensor is placed on a level surface and rotated across all three measurement axes. The resulting sensitivity is measured in LSB/g and saved to the sensor's memory for each channel. The synchronization between accelerometers is also calibrated. 
+
+=== Can I verify the calibration with a calibrator?
+
+Yes, the calibration can be verified with the handheld calibrator (HBK type 4294).
+
+=== Where can I find the calibration documentation?
+
+Each system's calibration chart is included in the carrying case.
+
+=== How often should I get my accelerometer calibrated?
+
+The accelerometer uses a MEMS sensing element, which is known to be highly stable over time. 
+
+It is always a good idea to check the sensitivity with the handheld calibrator (HBK type 4294) whenever possible. See <<_can_i_verify_the_calibration_with_a_calibrator>>.
+
+Depending on the actual usage, we recommend sending the accelerometer to a calibration lab for calibration at a regular interval, or whenever you have any doubt about its performance.
+
+<<faq-index,↑ Back to the top>>
+
+
+== Maintenance and repair
+
+=== Can I factory reset my accelerometers? How?
+
+Yes, by erasing the accelerometer's memory. Erasing an accelerometer's memory deletes every recording on it and reinitializes the memory structure. This is done from the Maintenance tab. See xref:user_guide:maintenance.adoc[Maintenance] for the procedure.
+
+=== What happens after battery end of life?
+
+The battery reaches its end of life after 500 charge cycles, when its capacity has dropped to about 80% of the original. From then on the sensor runs for noticeably shorter periods per charge.
+
+=== Can the battery be replaced?
+
+No. The battery is permanently attached to the enclosure and cannot be serviced separately. See <<_what_happens_after_battery_end_of_life>>.
+
+=== Can my sensor be repaired?
+
+No.
+
+See xref:troubleshooting:repair_and_calibration.adoc[Repair and Calibration] for full details.
+
+<<faq-index,↑ Back to the top>>
+

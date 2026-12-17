@@ -1,0 +1,20 @@
+= Introduction
+
+Molecu is a wireless vibration system.
+
+It is an efficient turnkey solution for continuous vibration measurements requiring multiple wireless accelerometers.
+
+This documentation is split into:
+
+* xref:overview:overview.adoc[**System Overview**]: System overview and signal acquisition chain
+* xref:setup_guide:setup.adoc[**Quickstart Guide**]: Setup instructions
+* xref:user_guide:GUI_guide.adoc[**GUI User Guide**]: How to use the system through the GUI app.
+* xref:SDK:SDK_guide.adoc[**SDK User Guide**]: How to control the system through the SDK and build custom workflows.
+* xref:maintenance_and_storage:maintenance_and_storage.adoc[**Maintenance and Storage**]: Equipment care.
+* xref:troubleshooting:troubleshooting.adoc[**Troubleshooting**]
+* xref:parts_and_configurations:parts_and_configurations.adoc[**Parts and Configurations**]: Contents of the kit.
+* xref:specifications:specifications.adoc[**Specifications**]: Sensor technical specifications.
+* xref:FAQ:FAQ.adoc[**Frequently Asked Questions (FAQ)**]
+* xref:safety:safety.adoc[**Safety Information**]: Safe handling, powering and disposal.
+
+IMPORTANT: The sensor's Type-C connector should only be connected to the charging case provided with your sensors. Any other device or cable connection is not supported and is likely to damage the sensor.

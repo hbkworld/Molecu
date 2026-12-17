@@ -1,0 +1,11 @@
+#Rack Sensors Ids
+# Format II II QQ QQ QQ SS SS
+# II II - senor id
+# QQ QQ QQ  - sensor frequency 
+# SS SS - sensor sensitivity
+
+01 32 09 62 00 00 00 A6 
+01 34 09 68 00 00 00 A6 
+01 35 09 6E 00 00 00 A6 
+01 36 09 74 00 00 00 A6 
+01 37 09 7A 00 00 00 A6 

@@ -1,0 +1,52 @@
+= Not receiving any data?
+
+[#multiple-molecu-instances]
+== Multiple Molecu instances.
+
+Multiples of the GUI, API can not have access to the database to prevent errors.
+
+Check if there are multiple Molecu instances (GUI, API) running simultaneously. Close all Molecu instances before relaunching one to be able to download and save recordings. 
+
+[#ethernet-qos-setting]
+== Ethernet connection QoS setting.
+
+If the Ethernet adapter on the Windows Network Connections window is repeatedly failing to authenticate and the connection is not established, try changing the QoS Packet Scheduler settings.
+
+**1. Open Network Connection settings on your PC.**
+
+image::troubleshooting/Network_Properties.png[image,align="center"]
+
+**2. Right-click on the network adapter connected to the Gateway and go to Properties.**
+
+**3. Select the QoS Packet Scheduler and click "Configure..."**
+
+image::troubleshooting/authentication_Configure_qos.png[image,align="center"]
+
+**4. Locate and select the Speed & Duplex property and set the value to 100 Mbps Full Duplex.**
+
+image::troubleshooting/full_duplex.png[image,align="center"]
+
+[#firewall-blocking]
+== Firewall blocking the Molecu Ethernet data.
+
+On some computers, Windows does not prompt to allow Molecu through the firewall, so the Ethernet data from the Gateway is silently blocked. In that case, add the Molecu GUI to the list of allowed applications manually.
+
+**1. Open Control Panel > System and Security > Windows Defender Firewall and click "Allow an app or feature through Windows Defender Firewall".**
+
+image::FAQ:troubleshooting/Windows Defender Firewall.png[Windows Defender Firewall,align="center"]
+
+**2. Click the "Change settings" button.**
+
+NOTE: Changing these settings requires administrator rights. If the button is greyed out or you cannot confirm the prompt, contact your IT department.
+
+**3. Click "Allow another app...".**
+
+image::FAQ:troubleshooting/Allowed applications.png[Allowed applications,align="center"]
+
+**4. Click "Browse...", navigate to the Molecu installation folder and select the GUI application `MolekuGUIDLL.exe`, then click "Add".**
+
+image::FAQ:troubleshooting/Add an app.png[Add an app,align="center"]
+
+**5. Make sure the new entry is ticked for the network type the Gateway is connected to (Domain, Private and/or Public) and click "OK".**
+
+**6. Restart the Molecu GUI.**

@@ -1,0 +1,36 @@
+site:
+  title: Molecu
+  start_page: molecu::introduction.adoc
+asciidoc:
+  attributes:
+    page-pagination: true
+    tabs-sync-option: true
+    gpp: g++
+  extensions:
+    - "@asciidoctor/tabs"
+
+antora:
+  extensions:
+    # - '@antora/pdf-extension'
+    - require: "@antora/lunr-extension" 
+      index_latest_only: true
+    - require: ./extensions/tabs-migration-extension
+
+content:
+  sources:
+  - url: ./../..
+    branches: HEAD
+    # tags: 'v1.0.3'
+    start_paths: docs/antora-docs
+    edit_url: false
+
+ui:
+  bundle:
+    url: ./ui/build/ui-bundle.zip
+    snapshot: true
+  supplemental_files:
+  - path: ui.yml
+    contents: |
+      static_files:
+      - .nojekyll
+  - path: .nojekyll

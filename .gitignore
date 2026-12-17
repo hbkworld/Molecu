@@ -1,0 +1,132 @@
+## =========================
+## Visual Studio / .NET
+## =========================
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Dd]ebugPublic/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+build/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/user files
+.vs/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.userprefs
+
+# Build results / artifacts
+*.dll
+*.exe
+*.pdb
+*.cache
+*.ilk
+*.meta
+*.obj
+*.tlog
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+!packages/build/
+
+# Test/coverage results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.coverage
+*.coveragexml
+
+## =========================
+## Python (venv / sample)
+## =========================
+PythonSample/Lib/
+PythonSample/Scripts/
+PythonSample/Include/
+PythonSample/pyvenv.cfg
+__pycache__/
+*.py[cod]
+.venv/
+env/
+venv/
+
+Python/src/molecu.egg-info/*
+Python/__pycache__/*
+**/node_modules/
+**/build/
+**/.venv/
+**/__pycache__/
+**/*.egg-info/
+**/dist/
+MolecuLib/logs/*.log
+
+## =========================
+## Secrets (safety net)
+## =========================
+*.env
+appsettings.*.json
+!appsettings.json
+secrets.json
+*.pfx
+*.key
+
+## =========================
+## Internal data (safety net)
+## =========================
+MolecuGUIandAPI/Design/
+MolecuGUIandAPI/Docs/
+MolecuGUIandAPI/UpgradeLog.htm
+MolecuGUIandAPI/MolecuSensorsGUI/ChangeLog.txt
+
+## =========================
+## Local generated data
+## =========================
+sensordataLiteDB*.db
+
+## =========================
+## Redistributable runtime assets (tracked on purpose)
+## MolekuComNet.dll is a vendor-provided native binary with no
+## source in this repo; cfg/DataFiles are runtime config the app
+## reads at startup. PythonSample*/dll are fully vendored so the
+## Python demos run with no build/restore step. Keep these tracked
+## even though the broader rules above would otherwise ignore them.
+## =========================
+!MolecuGUIandAPI/Redist/**
+!MolecuGUIandAPI/Debug/
+!MolecuGUIandAPI/Debug/cfg/
+!MolecuGUIandAPI/Debug/cfg/**
+!MolecuGUIandAPI/Debug/logs/*.txt
+!MolecuGUIandAPI/Debug/DataFiles/
+!MolecuGUIandAPI/Debug/DataFiles/*.txt
+!MolecuGUIandAPI/Debug/MolekuComNet.dll
+!MolecuGUIandAPI/Debug/MolekuComNet.exp
+!MolecuGUIandAPI/Debug/MolekuComNet.lib
+!MolecuGUIandAPI/Debug/MolekuComNet.pdb
+
+!MolecuGUIandAPI/Release/
+!MolecuGUIandAPI/Release/cfg/
+!MolecuGUIandAPI/Release/cfg/**
+!MolecuGUIandAPI/Release/logs/
+!MolecuGUIandAPI/Release/logs/**
+!MolecuGUIandAPI/Release/DataFiles/
+!MolecuGUIandAPI/Release/DataFiles/*.txt
+!MolecuGUIandAPI/Release/MolekuComNet.dll
+!MolecuGUIandAPI/Release/MolekuComNet.exp
+!MolecuGUIandAPI/Release/MolekuComNet.lib
+!MolecuGUIandAPI/Release/MolekuComNet.pdb
+
+!PythonSample/dll/*.dll
+!PythonSample/dll/*.exp
+!PythonSample/dll/*.lib
+!PythonSample64/dll/*.dll
+!PythonSample64/dll/*.exp
+!PythonSample64/dll/*.lib
+!PythonSample64/dll/*.pdb

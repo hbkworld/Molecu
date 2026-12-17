@@ -1,0 +1,213 @@
+= Sensor Specifications
+
+
+HBK Molecu wireless sensor is the key part of HBK Molecu Wireless Vibration System. It is a MEMS-based triaxial accelerometer with the capability of measuring, storing and transmitting data. It can conduct FFT calculation inside the sensor.
+
+The sensor has a compact form factor and embedded firmware, power source and RF transceiver.
+
+== General
+
+[cols="1,2",options="header"]
+|===
+|Parameter |Value
+
+|Measurement range (not configurable)
+a|
+* ±50 g (6502-B-302)
+* ±100 g (6503-B-302)
+* ±200 g (6504-B-302)
+* ±500 g (6505-B-302)
+
+|Range resolution
+a|
+* 1.5 mg for ±50 g version (6502-B-302)
+* 3 mg for ±100 g version (6503-B-302)
+* 6 mg for ±200 g version (6504-B-302)
+* 15 mg for ±500 g version (6505-B-302)
+
+|Integrated sensors
+a|
+* Three single axial MEMS accelerometers
+* Temperature sensor
+* Battery voltage sensor
+
+|Architecture
+|Dual core 32-bit
+
+|Resolution (A/D conversion)
+|16-bit
+
+|Transverse sensitivity
+|<5%
+
+|Frequency range (configurable)
+a|
+* 0.7 to 1600 Hz (4096 Sa/s)
+* 0.7 to 800 Hz (2048 Sa/s)
+* 0.7 to 400 Hz (1024 Sa/s)
+* 0.7 to 200 Hz (512 Sa/s)
+
+|Offset (with autozero)
+|±0.04 g at 0 g excitation
+
+|Anti-aliasing filter
+|17 kHz (-3dB)
+
+|Insulation resistance
+|Signal ground is connected to case
+|===
+
+== Physical Specifications
+
+[cols="1,2",options="header"]
+|===
+|Parameter |Value
+
+|Dimensions
+|19.4 × 22.4 × 28.9 mm
+
+|Weight
+|22 grams
+
+|Mounting
+|Clip mounting or adhesive mounting
+
+|Enclosure material
+|Anodized aluminum and plastic lid
+
+|Connector
+|Waterproof USB-C for battery charge, calibration and programming ONLY
+|===
+
+== Sampling
+
+[cols="1,2",options="header"]
+|===
+|Parameter |Value
+
+|Sampling modes
+|Continuous
+
+|Output options
+a|
+* Acceleration time-domain data
+* Acceleration frequency-domain FFT results
+
+|Sampling rates
+|Up to 4096 Sa/s
+
+|Synchronization
+|±10 μs at 4096 Sa/s for 3 minutes
+
+|Synchronization drift
+|One sample duration (244 μs for 4096 Sa/s)
+
+|Data storage capacity
+|2 Gb
+|===
+
+== Operating Parameters
+
+[cols="1,2",options="header"]
+|===
+|Parameter |Value
+
+|Radio frequency (RF) transceiver carrier
+a|
+* 868 MHz for communication
+* 2.4 GHz for data transmission
+
+|RF transmit power
+a|
+* 868 MHz: Up to 14 dBm
+* 2.4 GHz: Up to 20 dBm
+
+|Current consumption
+a|
+*868 MHz:*
+
+* 5.8 mA in receive mode
+* 24.9 mA in transmit mode
+
+*2.4 GHz:*
+
+* 6.9 mA in receive mode
+* 7.1 mA in transmit mode (Pout = 0 dBm)
+* 30 mA in transmit mode (Pout = 14 dBm)
+* 85 mA in transmit mode (Pout = 20 dBm)
+
+|Wireless communication range (direct line of sight, fully charged battery)
+a|
+* 80 meters with 20 dBm
+* 40 meters with 14 dBm
+
+|Power source
+|Embedded 120 mAh / 0.43 Wh rechargeable LiPol battery (MD-1654)
+
+|Battery operating voltage
+|3.5 V to 4.2 V, nominal 3.6 V
+
+|Battery charging input
+|Max 4.2 V
+
+|Battery charging current
+|100 mA
+
+|Battery recharging speed
+|Fully recharged after 1.2 hours from 0%
+
+|Battery durability
+|80% capacity after 500 charge cycles
+
+|Recommended operating temperature range
+|-10°C to +60°C
+
+|Storage temperature range
+a|
+* >70% capacity after 1 year at -20 to +30°C
+* >70% capacity after 3 months at -20 to +45°C
+* >70% capacity after 1 month at -20 to +60°C
+
+|Measurement range change vs temperature
+|±0.03 g/°C
+
+|Mechanical shock limit
+|5000 g
+|===
+
+== Integration
+
+[cols="1,2",options="header"]
+|===
+|Parameter |Value
+
+|Compatible gateway
+|HBK Molecu Gateways
+
+|Software
+|xref:user_guide:GUI_guide.adoc[Molecu GUI], open source
+
+|Software development kit
+|xref:SDK:SDK_guide.adoc[MolecuLib SDK]
+
+|Regulatory compliance
+|CE qualification (RED 2014/53/EU)
+|===
+
+== Sensor Charger
+
+[cols="1,2",options="header"]
+|===
+|Parameter |Value
+
+|Charging capacity
+|Charges up to 12 sensors simultaneously
+
+|Carrying case
+|Works as a carrying box to protect sensors
+
+|Power supply
+|Powered via DC 5 V power supply
+|===
+
+NOTE: HBK reserves the right to change specifications without notice.

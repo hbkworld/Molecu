@@ -1,0 +1,15 @@
+﻿<Window x:Class="MolekuGUIDLL.Controls.WizardSetup"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MolekuGUIDLL.Controls"
+        mc:Ignorable="d"
+        Title="Sensors Setup" Height="229" Width="361">
+    <Grid Background="#d5d4d5">
+        <TextBox x:Name="tbSensorsNumber" HorizontalAlignment="Left" Height="23" Margin="10,65,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <Label Content="Step 1 - Number of sensors to be configured" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Width="267"/>
+        <Button x:Name="butNext" Content="Next" HorizontalAlignment="Left" Margin="268,168,0,0" VerticalAlignment="Top" Width="75"/>
+
+    </Grid>
+</Window>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Molecu Quickstart Guide</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box; margin: 0; padding: 0;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+
+    @font-face {
+      font-family: 'Araboto';
+      src: url('Araboto Normal 400.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body {
+      font-family: 'Araboto', 'Segoe UI', Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.4;
+      color: #1a1a1a;
+      background: #fff;
+    }
+
+    @page { size: A4; margin: 12mm 14mm; }
+    .page { width: 182mm; margin: 0 auto; }
+
+    /* ── Header ── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2.5pt solid #0078d4;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 17pt;
+      font-weight: 700;
+      color: #0078d4;
+      letter-spacing: -0.3px;
+    }
+    header .subtitle {
+      font-size: 8pt;
+      color: #555;
+      text-align: right;
+    }
+
+    .needs {
+      border: 1pt solid #ccc; border-radius: 4px;
+      padding: 5px 10px; margin-bottom: 10px; background: #f7f9fc;
+    }
+    .needs h3 {
+      font-size: 8pt; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.5px; color: #555; margin-bottom: 2px;
+    }
+    .needs ul { padding-left: 14px; columns: 2; column-gap: 16px; font-size: 8.5pt; }
+    .needs li { margin-bottom: 1px; break-inside: avoid; }
+
+    /* ── Step ── */
+    .step {
+      margin-bottom: 9px;
+      page-break-inside: avoid;
+    }
+    .step-header {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 50%;
+      background: #0078d4;
+      color: #fff;
+      font-size: 9pt;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .step-title {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #003a6e;
+    }
+    .step-body { padding-left: 25px; }
+    .step-body ol { padding-left: 16px; margin: 3px 0; }
+    .step-body li { margin-bottom: 2px; }
+    .step-body p  { margin: 2px 0; }
+
+    /* Gateway annotated image */
+    .gw-wrap {
+      position: relative; width: 62%;
+      padding-top: 20px;
+      margin: 4px auto 0;
+    }
+    .gw-wrap img { width: 100%; display: block; }
+    /* Bubble badge + downward CSS-triangle tail, centred on its left% */
+    .gw-ann {
+      position: absolute; top: 0;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .gw-ann .badge {
+      font-size: 6pt; font-weight: 700; color: #fff;
+      padding: 2px 5px; border-radius: 3px;
+      text-align: center; line-height: 1.35; white-space: nowrap;
+    }
+    .gw-ann .tail {
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+    }
+    /* Variant: tail near the right edge so the bubble extends leftward
+       while the arrow still points at the same spot (its left%). */
+    .gw-ann--tail-right {
+      align-items: flex-end;
+      transform: translateX(-100%) translateX(25px);
+    }
+    .gw-ann--tail-right .tail { margin-right: 20px; }
+    /* Variant: tail near the left edge so the bubble extends rightward. */
+    .gw-ann--tail-left {
+      align-items: flex-start;
+      transform: translateX(-25px);
+    }
+    .gw-ann--tail-left .tail { margin-left: 20px; }
+    /* Colour legend below diagram */
+    .gw-legend {
+      display: flex; gap: 16px; justify-content: center;
+      margin: 5px 0 0; font-size: 8pt; flex-wrap: wrap;
+    }
+    .gw-legend .item { display: flex; align-items: center; gap: 5px; }
+    .gw-legend .swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Step 3: instruction caption on top of each screenshot */
+    .eth-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px; margin-top: 8px; align-items: start;
+      page-break-inside: avoid;
+    }
+    .eth-col { display: flex; flex-direction: column; min-width: 0; }
+    .eth-cap {
+      font-size: 8.5pt; line-height: 1.3;
+      margin-bottom: 5px; min-height: 34px;
+      display: flex; align-items: flex-start; gap: 6px;
+    }
+    .eth-cap .cnum {
+      width: 16px; height: 16px; min-width: 16px;
+      border-radius: 50%; background: #0078d4; color: #fff;
+      font-size: 8pt; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .eth-col img {
+      width: 100%; height: auto; display: block;
+      border: 0.5pt solid #bbb; border-radius: 2px;
+    }
+    .eth-col .ip-box { display: inline-block; margin-top: 8px; padding: 3px 10px; }
+    .eth-col .ip-box td:first-child { font-size: 7.5pt; }
+    .eth-col .ip-box td:last-child  { font-size: 8pt; }
+    /* Allow the tall Ethernet step to break between its two screenshot rows */
+    .step.step-eth { page-break-inside: auto; }
+
+    /* ── Code ── */
+    pre, code {
+      font-family: 'Courier New', monospace;
+      font-size: 8pt;
+    }
+    pre {
+      background: #f0f0f0;
+      border: 0.5pt solid #ccc;
+      border-radius: 3px;
+      padding: 5px 7px;
+      margin: 4px 0;
+      white-space: pre;
+    }
+    code {
+      background: #eef2f8;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    /* ── Callouts ── */
+    .note, .tip, .warning, .important {
+      border-left: 3pt solid;
+      padding: 3px 7px;
+      margin: 4px 0;
+      font-size: 8.5pt;
+    }
+    .note      { border-color: #0078d4; background: #e8f2fc; }
+    .tip       { border-color: #107c10; background: #e9f5e9; }
+    .warning   { border-color: #ff8c00; background: #fff4e0; }
+    .important { border-color: #c50f1f; background: #fce8e8; }
+    .note strong, .tip strong, .warning strong, .important strong {
+      text-transform: uppercase;
+      font-size: 7.5pt;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .ip-box {
+      display: inline-block;
+      border: 1pt solid #0078d4; border-radius: 4px;
+      padding: 4px 12px; margin: 5px 0; background: #e8f2fc;
+    }
+    .ip-box table { border-collapse: collapse; }
+    .ip-box td   { padding: 1px 6px; }
+    .ip-box td:first-child { font-weight: 600; color: #555; font-size: 8.5pt; }
+    .ip-box td:last-child  { font-family: monospace; font-weight: 700; color: #003a6e; font-size: 9.5pt; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1pt solid #ccc;
+      margin-top: 8px;
+      padding-top: 5px;
+      font-size: 7.5pt;
+      color: #777;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { font-size: 9.5pt; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <h1>Molecu Quickstart Guide</h1>
+    <div class="subtitle">Wireless Vibration Sensor System</div>
+  </header>
+
+  <!-- WHAT YOU NEED -->
+  <div class="needs">
+    <h3>What you'll need</h3>
+    <ul>
+      <li>Gateway with power adapter</li>
+      <li>Antennas (included with gateway)</li>
+      <li>Molecu wireless accelerometers</li>
+      <li>USB Type-A cable</li>
+      <li>Ethernet cable (RJ45)</li>
+      <li>Windows PC</li>
+    </ul>
+  </div>
+
+  <!-- STEP 1 — Attach antennas -->
+  <div class="step">
+    <div class="step-header">
+      <span class="step-num">1</span>
+      <span class="step-title">Attach the antennas</span>
+    </div>
+    <div class="step-body">
+      <div class="gw-wrap">
+        <!-- Blue: extra antenna, 7-ch only (Rx Ch 5–8) -->
+        <div class="gw-ann gw-ann--tail-right" id="ann1" style="left:58.2%; top:90px">
+          <div class="badge" style="background:#0078d4">Shorter antenna<br>2.4 GHz (7-ch only)</div>
+          <div class="tail" style="border-top:8px solid #0078d4"></div>
+        </div>
+        <!-- Blue: shorter antenna (Rx Ch 2–4) -->
+        <div class="gw-ann gw-ann--tail-right" id="ann2" style="left:47.0%; top:5px">
+          <div class="badge" style="background:#0078d4">Shorter antenna<br>2.4 GHz</div>
+          <div class="tail" style="border-top:8px solid #0078d4"></div>
+        </div>
+        <!-- Orange: longer antenna (Rx/Tx Ch1) -->
+        <div class="gw-ann gw-ann--tail-left" id="ann3" style="left:64.0%; top:5px">
+          <div class="badge" style="background:#d4510a">Longer antenna<br>868 MHz</div>
+          <div class="tail" style="border-top:8px solid #d4510a"></div>
+        </div>
+        <img src="../images/Gateway_diagram_light.drawio.svg" alt="Gateway diagram">
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <div class="step-header">
+      <span class="step-num">2</span>
+      <span class="step-title">Connect the cables</span>
+    </div>
+    <div class="step-body">
+      <ol>
+        <li><strong>USB</strong> &mdash; Connect <code>PC Con</code> on the gateway to the PC</li>
+        <li><strong>Ethernet</strong> &mdash; Connect <code>Data Out</code> on the gateway to the PC</li>
+        <li><strong>Power</strong> &mdash; Plug in the 5&nbsp;V DC adapter; press the front button to power on</li>
+      </ol>
+      <div class="tip">The power button turns green when the gateway is on.</div>
+    </div>
+  </div>
+
+  <!-- STEP 3 — Configure Ethernet (instructions left, screenshots right) -->
+  <div class="step step-eth">
+    <div class="step-header">
+      <span class="step-num">3</span>
+      <span class="step-title">Configure the Ethernet adapter with a static IP</span>
+    </div>
+    <div class="step-body">
+      <div class="tip" style="margin-bottom:5px">Using the GUI? Skip this step: the GUI sets the IP address when you click <strong>Connect</strong> (administrator permission required).</div>
+      <div class="eth-row">
+        <div class="eth-col">
+          <p class="eth-cap"><span class="cnum">1</span><span>Search <em>View Network Connections</em> through the Start menu</span></p>
+          <img src="../images/network connections.png" alt="Open Network Connections">
+        </div>
+        <div class="eth-col">
+          <p class="eth-cap"><span class="cnum">2</span><span>Right-click the gateway's adapter &rarr; <strong>Properties</strong></span></p>
+          <img src="../images/network connections 4.png" alt="Right-click Properties">
+          <div class="tip" style="margin-top:4px">Plug/unplug the Ethernet cable to identify the adapter in use.</div>
+        </div>
+      </div>
+      <div class="eth-row">
+        <div class="eth-col">
+          <p class="eth-cap"><span class="cnum">3</span><span>Double-click <strong>Internet Protocol Version 4 (TCP/IPv4)</strong></span></p>
+          <img src="../images/Ethernet_Properties.png" alt="Select IPv4">
+        </div>
+        <div class="eth-col">
+          <p class="eth-cap"><span class="cnum">4</span><span>Select <em>Use the following IP address</em> and enter the values below</span></p>
+          <img src="../images/IPV4_Properties.png" alt="Enter static IP">
+          <div class="ip-box">
+            <table>
+              <tr><td>IP address</td><td>192.168.0.4</td></tr>
+              <tr><td>Subnet mask</td><td>255.255.255.0</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="warning" style="margin-top:5px">Business computers might require support from IT to edit these settings.</div>
+    </div>
+  </div>
+
+  <!-- STEP 4 — Install GUI -->
+  <div class="step">
+    <div class="step-header">
+      <span class="step-num">4</span>
+      <span class="step-title">Install the GUI</span>
+    </div>
+    <div class="step-body">
+      <p>Run <code>MolecuSensorsGUI.msi</code> and follow the installation wizard.</p>
+    </div>
+  </div>
+
+  <!-- STEP 5 — Set sensor IDs -->
+  <div class="step">
+    <div class="step-header">
+      <span class="step-num">5</span>
+      <span class="step-title">Set the sensor IDs</span>
+    </div>
+    <div class="step-body">
+      <div style="display:flex; gap:12px; align-items:flex-start">
+        <img src="../images/sensor.light.svg" alt="Sensor label" style="height:72px; flex-shrink:0;">
+        <div>
+          <ol>
+            <li>Note the <strong>last 4 hex digits</strong> printed on each sensor (e.g. <code>01 70</code>)</li>
+            <li>Download <code>MolecuConfiguration.exe</code> from GitHub Releases and place it next to the <code>cfg</code> folder</li>
+            <li>Execute it and follow the configuration wizard</li>
+          </ol>
+          <div class="important" style="margin-top:5px">
+            Config files must be saved <em>before</em> launching the GUI or SDK. Restart after any config change.
+          </div>
+          <p style="margin-top:5px; font-size:8pt; color:#555">Molecu SDK and complete User Guide at <strong>github.com/hbkworld/Molecu</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Molecu Wireless Vibration System &mdash; Quickstart Guide</span>
+    <span>github.com/hbkworld/Molecu</span>
+  </footer>
+
+</div>
+</body>
+</html>

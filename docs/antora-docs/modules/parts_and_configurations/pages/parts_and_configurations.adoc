@@ -1,0 +1,14 @@
+= Parts and Configurations
+
+* 1x Carrying case
+* 1x Charging case
+* 1x Gateway (3-Ch/7-Ch)
+* 1x 860-870MHz antenna
+* 1x/2x 2.4GHz antennas
+* 1x Ethernet cable (RJ45)
+* 1x USB Type-A cable
+* 1x Power adapter
+* Wireless accelerometers
+* Optional: Sensor reset dongle
+
+image::HBK_AC-case.png[Carrying Case,align="center"]

@@ -1,0 +1,263 @@
+/* x31 ADC CONFIGURATION CASES */
+
+  switch(AS) /* A_SYS_CFG register */
+
+       {
+          case 0x01:
+          writeSingleRegister(A_SYS_CFG_ADDRESS, A_SYS_CFG_INT_REFEN_MASK);//VREF = 2.442V
+          break;
+
+          case 0x02:
+          writeSingleRegister(A_SYS_CFG_ADDRESS, A_SYS_CFG_INT_REFEN_MASK | A_SYS_CFG_VREF_4V_MASK );//VREF = 4V
+          break;
+
+          case 0x03:
+          writeSingleRegister(A_SYS_CFG_ADDRESS, A_SYS_CFG_DEFAULT);//VREF EXT
+          break;
+
+          default: break;
+
+      }
+
+  switch(DS) /* D_SYS_CFG register */
+
+      {
+        case 0x01:
+        writeSingleRegister(D_SYS_CFG_ADDRESS, regVal);
+        break;
+
+        case 0x02:
+        break;
+
+        case 0x03:
+        break;
+
+        default: break;
+       }
+
+  switch(CK) /* CLK1 register */
+
+      {
+
+        case 0x01:
+        writeSingleRegister(CLK1_ADDRESS, CLK1_CLK_DIV_2);
+        break;
+
+        case 0x02:
+        writeSingleRegister(CLK1_ADDRESS, CLK1_CLK_DIV_4);
+        break;
+
+        case 0x03:
+        writeSingleRegister(CLK1_ADDRESS, CLK1_CLK_DIV_6);
+        break;
+
+        case 0x04:
+        writeSingleRegister(CLK1_ADDRESS, CLK1_CLK_DIV_8);
+        break;
+
+        case 0x05:
+        writeSingleRegister(CLK1_ADDRESS, CLK1_CLK_DIV_10);
+        break;
+
+        case 0x06:
+        writeSingleRegister(CLK1_ADDRESS, CLK1_CLK_DIV_12);
+        break;
+
+        case 0x07:
+        writeSingleRegister(CLK1_ADDRESS, CLK1_CLK_DIV_14);
+
+        break;
+        default: break;
+
+        }
+
+  switch(CL) /* CLK2 register FMOD VALUE */
+
+      {
+          case 0x01:
+          writeSingleRegister(CLK2_ADDRESS, CLK2_ICLK_DIV_2);
+          break;
+
+          case 0x02:
+          writeSingleRegister(CLK2_ADDRESS, CLK2_ICLK_DIV_4);
+          break;
+
+          case 0x03:
+          writeSingleRegister(CLK2_ADDRESS, CLK2_ICLK_DIV_6);
+          break;
+
+          case 0x04:
+          writeSingleRegister(CLK2_ADDRESS, CLK2_ICLK_DIV_8);
+          break;
+
+          case 0x05:
+          writeSingleRegister(CLK2_ADDRESS, CLK2_ICLK_DIV_10);
+          break;
+
+          case 0x06:
+          writeSingleRegister(CLK2_ADDRESS, CLK2_ICLK_DIV_12);
+          break;
+
+          case 0x07:
+          writeSingleRegister(CLK2_ADDRESS, CLK2_ICLK_DIV_14);
+          break;
+
+          default: break;
+
+          }
+
+
+  switch(CM) /* CLK2 register OSR VALUE*/
+
+        {
+            case 0x01:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_32);
+            break;
+
+            case 0x02:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_48);
+            break;
+
+            case 0x03:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_64);
+            break;
+
+            case 0x04:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_96);
+            break;
+
+            case 0x05:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_128);
+            break;
+
+            case 0x06:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_192);
+            break;
+
+            case 0x07:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_200);
+            break;
+
+            case 0x08:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_256);
+            break;
+
+            case 0x09:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_384);
+            break;
+
+            case 0x0A:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_400);
+            break;
+
+            case 0x0B:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_512);
+            break;
+
+            case 0x0C:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_768);
+            break;
+
+            case 0x0D:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_800);
+            break;
+
+            case 0x0E:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_1024);
+            break;
+
+            case 0x0F:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_2048);
+            break;
+
+            case 0x10:
+            writeSingleRegister(CLK2_ADDRESS, CLK2_OSR_4096);
+            break;
+
+            default: break;
+
+            }
+
+
+  //SET GAIN = 1 ON ALL ADC OTHERWIZE 0x7FFF  >>> SATURATION DUE TO DC OFFSET
+  
+  switch(G1) /* ADC1_GAIN1 */
+
+      {
+           case 0x01:
+           writeSingleRegister(ADC1_ADDRESS, ADC1_GAIN1_1);
+           break;
+
+           case 0x02:
+           writeSingleRegister(ADC1_ADDRESS, ADC1_GAIN1_2);
+           break;
+
+           case 0x03:
+           writeSingleRegister(ADC1_ADDRESS, ADC1_GAIN1_4);
+           break;
+
+           case 0x04:
+           writeSingleRegister(ADC1_ADDRESS, ADC1_GAIN1_8);
+           break;
+
+           case 0x05:
+           writeSingleRegister(ADC1_ADDRESS, ADC1_GAIN1_16);
+           break;
+
+           default: break;
+
+           }
+
+  switch(G2) /* ADC2_GAIN2 */
+
+  {
+         case 0x01:
+         writeSingleRegister(ADC2_ADDRESS, ADC2_GAIN2_1);
+         break;
+
+         case 0x02:
+         writeSingleRegister(ADC2_ADDRESS, ADC2_GAIN2_2);
+         break;
+
+         case 0x03:
+         writeSingleRegister(ADC2_ADDRESS, ADC2_GAIN2_4);
+         break;
+
+         case 0x04:
+         writeSingleRegister(ADC2_ADDRESS, ADC2_GAIN2_8);
+         break;
+
+         case 0x05:
+         writeSingleRegister(ADC2_ADDRESS, ADC2_GAIN2_16);
+         break;
+
+         default: break;
+
+         }
+
+  switch(G3) /* ADC3_GAIN3 */
+
+  {
+         case 0x01:
+         writeSingleRegister(ADC3_ADDRESS, ADC3_GAIN3_1);
+         break;
+
+         case 0x02:
+         writeSingleRegister(ADC3_ADDRESS, ADC3_GAIN3_2);
+         break;
+
+         case 0x03:
+         writeSingleRegister(ADC3_ADDRESS, ADC3_GAIN3_4);
+         break;
+
+         case 0x04:
+         writeSingleRegister(ADC3_ADDRESS, ADC3_GAIN3_8);
+         break;
+
+         case 0x05:
+         writeSingleRegister(ADC3_ADDRESS, ADC3_GAIN3_16);
+         break;
+
+         default: break;
+
+         }

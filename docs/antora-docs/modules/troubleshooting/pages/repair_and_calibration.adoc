@@ -1,0 +1,19 @@
+= Repair and Calibration
+
+== Warranty
+
+HBK warrants HBK Molecu wireless vibration system to be free from defective material and workmanship for a period of one (1) year from the original date of purchase.
+
+== Repair
+
+=== Warranty Repairs
+
+HBK will repair or replace, at its discretion, a defective product if returned to HBK within the warranty period. This warranty does not extend to any products which have been subject to misuse, alteration, neglect, accident, incorrect wiring, misprogramming, or use in violation of operating instructions furnished by us. It also does not extend to any units altered or repaired for warranty defect by anyone other than HBK.
+
+=== Non-Warranty Repairs
+
+All non-warranty repairs/replacements include a minimum charge. If the repair/replacement charge exceeds the minimum, HBK will contact the customer for approval to proceed beyond the minimum with the repair/replacement.
+
+== Calibration
+
+Each HBK Molecu wireless accelerometer is delivered with a calibration chart. Calibrations are traceable to the International System of Units (SI).

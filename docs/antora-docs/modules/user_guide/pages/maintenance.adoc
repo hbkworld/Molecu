@@ -1,0 +1,19 @@
+= Maintenance
+
+== Housekeeping Information
+
+On the `Maintenance` tab you can:
+
+* Erase the sensors’ memory.
+* Retrieve the number of recordings saved on the sensors.
+* Sync the local database to the sensors' memory. This operation identifies records that have been erased on the sensor and marks their SDK status as 'Erased'.
+* Update housekeeping information (battery, memory, temperature).
+
+image::maintenance/Screenshot_1.png[image,align="center"]
+
+[NOTE]
+====
+During erasure both sensor lights turn off. The erasure completion is marked by a one-second long green flash from the right hand side LED. 
+
+After erasure the empty memory state is marked by the recordings number on the sensor being set to 255 and the memory free set to 100%. 
+====

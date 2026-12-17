@@ -1,0 +1,40 @@
+= MolecuLib SDK
+
+Every interaction with the Molecu system, from connecting to the gateway to downloading data, goes through one core software component: the Molecu SDK. The Molecu GUI and the Molecu Python API are built on it, and any other software that controls the system must use it too.
+
+image::overview:Software_configuration_light.png[Software Configuration Diagram,75%,align="center"]
+
+The SDK has two levels.
+
+The native level is `MolekuComNet.dll`. It handles communication with the gateway and sensors, data correction, sensor memory erase, and data files.
+
+The .NET Standard 2.0 level is `MolecuAPINetStd.dll`, called MolecuLib. It runs the state machine and keeps the measurement database. Your software uses its `Molecu` class, typically in this sequence:
+
+. Connect to the gateway
+. Initialize the gateway
+. Wake up the sensors
+. Configure the test and send it to the sensors
+. Arm the sensors
+. Start recording
+. Download the recording
+. Correct missing or bad segments
+. Save the data to disk
+
+Most of these operations continue in the background after the call returns. Before each step, wait until `AppState` reaches the expected `Status`.
+
+NOTE: Because of `MolekuComNet.dll`, the SDK runs only in 64-bit processes on Windows. Keep both DLLs and their dependencies in the same folder.
+
+[#reference-implementation]
+== Reference Implementation
+
+The Molecu GUI, a WPF desktop application, is built on the same SDK. Its source is open, and it shows the SDK at work in a complete application.
+
+[#using-the-library]
+== Using MolecuLib
+
+Any language or tool that can load a .NET Standard 2.0 assembly can use `MolecuAPINetStd.dll`, provided it runs as a 64-bit process on Windows. The xref:SDK:Python_API.adoc[Molecu Python API] uses it this way from Python.
+
+[#next]
+== Next
+
+xref:SDK:Python_API.adoc[*Molecu Python API*] Use the SDK from Python.

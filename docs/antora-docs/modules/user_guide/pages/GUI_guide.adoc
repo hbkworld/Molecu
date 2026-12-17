@@ -1,0 +1,24 @@
+= GUI User Guide
+
+The GUI is an open-source reference implementation demonstrating the SDK's capabilities and usage patterns for a C# client application. It can be downloaded from the releases page of the https://github.com/hbkworld/Molecu[Molecu GitHub repository].
+
+NOTE: The GUI is not maintained by HBK; it is provided open-source as a proof of concept.
+
+The application consists of multiple tabs and a status bar that displays connection and state machine statuses.
+
+TIP: The About button in the GUI loads an offline version of this user guide.
+
+During certain operations, sensors may block communication with the gateway, making some parts of the application temporarily inaccessible.
+
+After sending a command (such as WakeUp or starting a measurement), the application waits for a response from the sensors and updates its status based on the received response.
+
+TIP: If you experience a crash please restart the GUI.
+
+NOTE: This GUI provides a minimal, instructional implementation of the SDK workflow. Many interactions are intentionally manual to illustrate SDK calls and state transitions. These steps can be automated using the xref:SDK:SDK_guide.adoc[SDK] or the xref:SDK:Python_API.adoc[Molecu Python API] to fit the use case at hand and provide a better user experience.
+
+** xref:hardware_setup.adoc[Hardware Setup]
+** xref:measurement_setup.adoc[Measurement Setup]
+** xref:record.adoc[Record]
+** xref:downloading.adoc[Download]
+** xref:monitor.adoc[Monitor]
+** xref:maintenance.adoc[Maintenance]

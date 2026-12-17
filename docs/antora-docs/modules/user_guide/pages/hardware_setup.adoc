@@ -1,0 +1,65 @@
+= Hardware Setup
+
+== Initializing the wireless gateway
+
+**1. Connect the gateway device and the PC**
+
+image::recording/Screenshot_1.png[image,align="center"]
+
+This step establishes the USB and Ethernet connections between the PC and the gateway.
+
+[NOTE]
+====
+If the Ethernet adapter connected to the gateway is not configured, the GUI offers to set it to `192.168.0.4` / `255.255.255.0`. Click *Configure* and accept the Windows administrator prompt. Without administrator rights, ask your IT department to set the address.
+====
+
+[TIP]
+====
+If the GUI cannot configure the adapter, see xref:troubleshooting:manual_ip_configuration.adoc[Configure the Ethernet adapter manually].
+====
+
+[NOTE]
+====
+The *'COMM_Connected'* status only confirms that a USB connection has been established. Successful communication with the gateway over this connection is confirmed only after successfully completing the initialization in the next step.
+====
+
+**2. Initialize the gateway device**
+
+image::recording/Screenshot_2.png[image,align="center"]
+
+During gateway initialization the USB connection is used to configure the download channel frequencies on the gateway.
+
+[NOTE]
+====
+When both operations are complete, the indicators on the status bar turn green and the status is ST_Active. 
+====
+
+image::recording/Screenshot_3.png[image,align="center"]
+
+[WARNING]
+====
+The Ethernet connection can only be verified by successfully downloading a measurement. Please consult the xref:troubleshooting:troubleshooting_guide.adoc#troubleshooting_guide[troubleshooting guide] if you experience problems with download.
+====
+
+[TIP]
+====
+You can access the communication logs through the bottom right `Comm` button. Here you can see all the commands sent to the gateway in case they need to be shared for debugging. 
+====
+
+[TIP]
+====
+Disconnect and reconnect/reinitialize the gateway if the application status changes to 'ST_None'.
+====
+
+**3. Enable the sensors you want to use**
+
+All available sensors are enabled by default.
+
+image::recording/Screenshot_4.png[image,align="center"]
+
+== Next steps
+
+With the gateway initialized, you are now ready to connect and configure the sensors.
+
+
+

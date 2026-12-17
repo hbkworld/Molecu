@@ -1,0 +1,23 @@
+{
+  "extends": "stylelint-config-standard",
+  "rules": {
+    "comment-empty-line-before": null,
+    "no-descending-specificity": null,
+    "rule-empty-line-before": null,
+    "alpha-value-notation": null,
+    "color-function-notation": null,
+    "custom-property-pattern": null,
+    "font-family-name-quotes": null,
+    "function-url-quotes": null,
+    "import-notation": null,
+    "keyframe-selector-notation": null,
+    "keyframes-name-pattern": null,
+    "max-line-length": null,
+    "no-empty-first-line": null,
+    "property-no-vendor-prefix": null,
+    "selector-class-pattern": null,
+    "selector-not-notation": null,
+    "shorthand-property-no-redundant-values": null,
+    "value-keyword-case": ["lower", { "ignoreKeywords": ["BlinkMacSystemFont", "Roboto", "Helvetica", "Arial", "currentColor", "optimizeLegibility"] }]
+  }
+}

@@ -1,0 +1,19 @@
+= Maintenance and Storage
+
+== Charging the sensors
+
+Do not run another test if the battery is lower than 10%. Recharge a sensor by connecting it to the case and connecting the sensor case to the power adapter.
+
+IMPORTANT: The sensor's Type-C connector should only be connected to the charging case provided with your sensors. Any other device or cable connection is not supported and is likely to damage the sensor.
+
+== Between uses
+
+While not in use the sensors must be kept plugged in to the charging case and charged before storing. Storing outside of the case causes them remain out of deep sleep, draining the battery and leading to degradation and capacity loss.
+
+== Long-term use and maintenance
+
+WARNING: If an accelerometer's memory becomes full during a recording, all data on it is lost, including its previous recordings.
+
+IMPORTANT: When the number of recordings reaches 200, or the free memory percentage is low, you must erase the sensors’ memory to free up space for new recordings.
+
+IMPORTANT: For long-term storage, recharge the sensors every 3 months to minimize battery degradation and capacity loss.

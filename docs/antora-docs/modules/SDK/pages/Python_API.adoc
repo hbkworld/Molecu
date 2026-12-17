@@ -1,0 +1,105 @@
+= Molecu Python API
+
+The Python API is an open-source wrapper around MolecuLib. It provides the same capabilities as the GUI, plus:
+
+* Batch download of multiple recordings
+* Export of timeseries data to CSV
+
+TIP: Start with `07 Full Workflow.py`. It runs the complete measurement cycle: connect, wake sensors, record, download, plot, and export to CSV.
+
+== Getting Started
+
+This guide assumes you have completed the SDK path of the Quickstart.
+
+TIP: Use an IDE such as Visual Studio Code and open the cloned repository there.
+
+Use uv or pip to manage the Python dependencies. uv is recommended.
+
+[tabs]
+====
+uv::
++
+--
+. Install uv using PowerShell (https://docs.astral.sh/uv/getting-started/installation/#__tabbed_1_2)
++
+```PowerShell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+. Navigate to the `Python` folder in the repository
+. Right click and select `Open in Terminal`
+. Run the examples:
++
+[NOTE]
+=====
+If Windows blocked `MolecuAPINetStd.dll` when you downloaded it through the browser, the examples fail with a `NotSupportedException`. To unblock it, see xref:SDK:SDK_troubleshooting.adoc#_exception_when_loading_the_dll[Exception when loading the DLL].
+=====
+* *Full workflow:* Run everything in one script:
++
+```Terminal
+uv run '07 Full Workflow.py'
+```
+* *Step-by-step:* Run individual scripts in order:
++
+```Terminal
+uv run '01 Housekeeping.py'
+uv run '02 Record.py'
+uv run '03 Download.py'
+# ...
+```
+--
+
+pip::
++
+--
+. Install a supported Python version (see `Python/pyproject.toml` for supported range): https://www.python.org/downloads/
+. Launch a terminal and navigate to the `Python` folder in the repository
+. Create a new virtual environment. Make sure `python` refers to a supported version by running `python --version`:
++
+```
+python -m venv .venv
+```
++
+or
++
+```
+/yourpath/Python/Python311/python.exe -m venv .venv
+```
+
+. Activate the virtual environment:
++
+```
+.venv\Scripts\Activate.ps1
+```
+
+. Install the package in editable mode:
++
+```
+pip install -e .
+```
+
+. Run the examples:
++
+[NOTE]
+=====
+If Windows blocked `MolecuAPINetStd.dll` when you downloaded it through the browser, the examples fail with a `NotSupportedException`. To unblock it, see xref:SDK:SDK_troubleshooting.adoc#_exception_when_loading_the_dll[Exception when loading the DLL].
+=====
+* *Full workflow:* Run everything in one script:
++
+```
+python '07 Full Workflow.py'
+```
+* *Step-by-step:* Run individual scripts in order:
++
+```
+python '01 Housekeeping.py'
+python '02 Record.py'
+python '03 Download.py'
+# ...
+```
+--
+====
+
+== Next
+
+xref:SDK:SDK_troubleshooting.adoc[*Troubleshooting*] Resolve DLL loading and network problems.

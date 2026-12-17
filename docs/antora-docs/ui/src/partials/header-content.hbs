@@ -1,0 +1,17 @@
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      {{#with @root.page.componentVersion}}
+        <a class="navbar-item" href="{{{relativize ./url}}}">
+        {{/with}}
+            <img id="bblogo" class="block" src="{{{uiRootPath}}}/img/HBK_New_Logo.svg" alt="Molecu">
+        </a>
+        {{#if env.SITE_SEARCH_PROVIDER}}
+            <div class="navbar-item search hide-for-print">
+                <input id="search-input" type="text" placeholder="Search the docs">
+            </div>
+        {{> search-scripts}}
+      {{/if}}
+    </div>
+  </nav>
+</header>

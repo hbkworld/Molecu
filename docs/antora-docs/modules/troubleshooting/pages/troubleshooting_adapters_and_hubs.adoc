@@ -1,0 +1,37 @@
+= Are you having issues while using docks or Ethernet adapters?
+
+[#usb-hubs-and-docks]
+== USB hubs and docks
+
+Some hubs and docking stations can be problematic during long measurements and downloads because they intermittently reset the USB connection. Connect the gateway directly to the PC's USB-A port when possible, or use a simple Type-A to Type-C adapter.
+
+[#ethernet-adapters-and-docks]
+== Ethernet adapters and docks
+
+Some use cases lead to multiple Ethernet adapters being connected to the PC and more than one of them being configured with the `192.168.0.4` IPV4 address. This makes it impossible to download any data.
+
+The GUI checks the adapters when you click *Connect*, and the Python API when you call `init_gateway()`:
+
+* If another adapter holds `192.168.0.4`, it offers to configure the adapter connected to the gateway and to set the other adapter to `Obtain an IP address automatically`. Accept, then accept the Windows administrator prompt.
+* If several connected adapters use `192.168.0.4`, it lists them. Fix them manually as described below.
+
+To fix this manually:
+
+. Reconfigure all Ethernet adapters' IPV4 setting to `Obtain an IP address automatically`.
+
+. Disable and re-enable the Ethernet adapter that is currently connected to the gateway's Ethernet port.
+
+. Reconfigure the IPV4 address to `192.168.0.4` (see xref:manual_ip_configuration.adoc[Configure the Ethernet adapter manually])
+
+[NOTE]
+====
+A common use case that can lead to this configuration is:
+
+. Perform a dry run of a testing procedure in an office environment using a dock or monitor (with Ethernet and usb passed through a single type-C cable).
+
+. Perform the testing procedure in the industrial environment using a USB and/or Ethernet adapter.
+
+. Return to the office environment to download the recorded measurements.
+
+Upon return to the desk you naturally connect the monitor (through type-C) and use the Ethernet adapter to download the recent recordings. 
+====

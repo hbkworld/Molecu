@@ -1,0 +1,71 @@
+﻿<UserControl x:Class="MolekuGUIDLL.Controls.MaintenanceControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MolekuGUIDLL.Controls" xmlns:localConvert="clr-namespace:MolekuGUIDLL.Converters"
+             mc:Ignorable="d" d:DesignWidth="800"
+             DataContext="{Binding MainVM, Source={StaticResource Locator}}" Height="258" Initialized="UserControl_Initialized" Loaded="UserControl_Loaded">
+    <UserControl.Resources>
+        <CollectionViewSource x:Key="SensorHWCollectionView" Source="{Binding SensorHWList}" Filter="FilterEnabledItems"/>
+        <localConvert:ConnectionStateImagesConverters x:Key="connectionStateImagesConverters" />
+        <localConvert:MasterStateImagesConverters x:Key="masterStateImagesConverters" />
+        <localConvert:SensorStateImagesConverters x:Key="sensorStateImagesConverters" />
+    </UserControl.Resources>
+
+    <Grid Background="#d5d4d5" Loaded="Grid_Loaded">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="67*"/>
+            <ColumnDefinition Width="13*"/>
+        </Grid.ColumnDefinitions>
+        <Button x:Name="butErase" Content="Erase Sensor mem." Margin="11,53,0,0" VerticalAlignment="Top" Click="butErase_Click" Grid.Column="1" HorizontalAlignment="Left" Width="109" ToolTip="Erase recording stored within sensor/s."/>
+        <Label Content="Maintenance" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" FontSize="24" FontFamily="{StaticResource AppHeadline}" />
+        <DataGrid x:Name="shwlist" Margin="10,50,6.066,11" ItemsSource="{Binding Source={StaticResource SensorHWCollectionView}}" AutoGenerateColumns="False" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding DisplayId}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Sensor Id" Binding="{Binding SensorIDStr}" IsReadOnly="True"/>
+<!--                <DataGridTextColumn Header="Sensitivity" Binding="{Binding Sensitivity}" IsReadOnly="True"/>  -->
+                <DataGridTemplateColumn CanUserResize="False" Header="Sensitivity [LSB/g]" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock x:Name="silblInfoID1" VerticalAlignment="Top" >
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="{}Sx: {0} Sy: {1} Sz: {2}">
+                                            <Binding Path="SX" />
+                                            <Binding Path="SY" />
+                                            <Binding Path="SZ" />
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Channel FQ [MHz]" Binding="{Binding FrequencyStr}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Type" Binding="{Binding Type}"  IsReadOnly="True"/>
+                <DataGridTextColumn Header="# Recordings" Binding="{Binding RecordingsCount}"  IsReadOnly="True"/>
+
+                <DataGridTemplateColumn CanUserResize="False" Header="Status">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <Ellipse Width="15" Height="15" Style="{Binding Status, Converter={StaticResource sensorStateImagesConverters}}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Battery" Binding="{Binding BatteryLevel, StringFormat=\{0\} %}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Memory Free" Binding="{Binding MemoryRemaining, StringFormat=\{0\} %}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Battery Voltage" Binding="{Binding BatteryVoltage,StringFormat=\{0:F2\} mV}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Temperature" Binding="{Binding Temperature, StringFormat=\{0:F2\} C}" IsReadOnly="True"/>
+
+            </DataGrid.Columns>
+        </DataGrid>
+        <Button x:Name="butRefresh" Content="Sync Recordings" Margin="11,101,0,0" VerticalAlignment="Top" Click="butRefresh_Click" Grid.Column="1" HorizontalAlignment="Left" Width="109" ToolTip="Synchronize recordings on sensor with application database."/>
+        <Button x:Name="butRecordCount" Content="Scan Rec Number" Margin="11,77,0,0" VerticalAlignment="Top" Click="butRecordCount_Click" Grid.Column="1" HorizontalAlignment="Left" Width="109" />
+        <Button x:Name="butReadHK" Content="Housekeeping Info" Margin="10,126,0,0" VerticalAlignment="Top" Height="24" Click="butReadHK_Click" Grid.Column="1" HorizontalAlignment="Left" Width="110" ToolTip="Request meta data (bat%, temp, memory... etc.)"/>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,52 @@
+= System Overview
+
+The system employs compact, wireless triaxial accelerometers and a gateway for communication between sensors and a PC.
+
+Sensors are engineered for deployment when measurement setup time is important or a cable connection is not possible. They provide accurate vibration measurements and integrated FFT calculation.
+
+The SDK manages sensor control and data while allowing integration with multiple programming languages.
+
+.System overview
+image::Overview.png[System overview,align="center"]
+
+== At a Glance
+
+=== Workflow
+
+[horizontal]
+Connect:: Establish the physical connections to the gateway and start communication.
+Initialize:: Configure the download channels.
+Wake Up:: Communicate the channel configuration to the accelerometers.
+Configure:: Set duration and sampling rate before arming.
+Arm:: Wirelessly prepare and synchronize sensors.
+Start:: Wirelessly trigger recording. Sensors operate autonomously after this point.
+Download:: Retrieve data wirelessly after recording completes.
+
+NOTE: Choose duration carefully, a recording can not be interrupted wirelessly. Connecting an accelerometer to the charging case cancels the recording on that accelerometer, which will have no data from it. Too short of a duration could risk missing the event you are trying to capture. Too long of a duration adds to the download time and does make efficient use of battery and memory.
+
+TIP: Real-time streaming (512 Sa/s) is available for monitoring overflow conditions but is not intended for lossless data acquisition.
+
+=== Key Specifications
+
+[cols="1,2",options="autowidth"]
+|===
+|Operating frequency range |0.7 Hz – 1600 Hz
+
+|Sampling rates |512, 1024, 2048, 4096 Sa/s
+
+|Synchronization |±10 μs at 4096 Sa/s
+
+|Onboard memory |2 Gb (up to 200 recordings)
+
+|RF frequencies |868 MHz (control) / 2.4 GHz (data)
+|===
+
+=== Output Formats
+
+[cols="1,2",options="autowidth"]
+|===
+
+|GUI |UFF58
+
+|Python API |UFF58, CSV
+|===

@@ -1,0 +1,37 @@
+﻿<Window x:Class="MolekuGUIDLL.Controls.DownloadDetailsCustom"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MolekuGUIDLL.Controls"
+        mc:Ignorable="d"
+        Title="Download Measurement" Height="454.39" Width="839.512"
+        DataContext="{Binding MainVM, Source={StaticResource Locator}}" Closed="Window_Closed" Loaded="Window_Loaded">
+    <Grid  Background="#d5d4d5">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="131*"/>
+            <ColumnDefinition Width="133*"/>
+        </Grid.ColumnDefinitions>
+        <ScrollViewer x:Name="sw" Margin="10,63,10,10" Grid.ColumnSpan="2">
+            <StackPanel x:Name="stackPanel" />
+        </ScrollViewer>
+        <Button x:Name="butDownload" Content="Download" HorizontalAlignment="Left" Margin="28,21,0,0" VerticalAlignment="Top" Width="87" Height="24" Click="butDownload_Click"/>
+        <Button x:Name="butCorrect" Content="Correct" HorizontalAlignment="Left" Margin="120,21,0,0" VerticalAlignment="Top" Width="87" Height="24" Click="butCorrect_Click"/>
+        <Button x:Name="butSave" Content="Save to file" HorizontalAlignment="Left" Margin="212,21,0,0" VerticalAlignment="Top" Width="87" Height="24" Click="butSave_Click"/>
+        <ComboBox x:Name="sensorList" Grid.Column="1" Margin="0,21,182,0" VerticalAlignment="Top"
+                      ItemsSource="{Binding SensorsList, Mode =TwoWay}"              
+                      SelectedValue="{Binding SelectedDownloadSensor, Mode=TwoWay}"                      
+                      SelectedValuePath="Key"
+                      DisplayMemberPath="Value" SelectionChanged="sensorList_SelectionChanged" HorizontalAlignment="Right" Width="120"                  
+                  />
+        <Label Content="Sensor ID" Grid.Column="1" Margin="0,19,307,0" VerticalAlignment="Top" HorizontalAlignment="Right" Width="69"/>
+        <ComboBox Grid.Column="1" Margin="0,21,10,0" VerticalAlignment="Top" HorizontalAlignment="Right" Width="66"
+            ItemsSource="{Binding RefreshRatesList, Mode=TwoWay}"              
+            SelectedValue="{Binding SelectedRefreshRate, Mode=TwoWay}"                      
+            SelectedValuePath="Key"
+            DisplayMemberPath="Value"/>
+        
+        <Label Content="Refresh Interval" Grid.Column="1" Margin="0,17,81,0" VerticalAlignment="Top" RenderTransformOrigin="0.759,-0.51" HorizontalAlignment="Right" Width="92"/>
+
+    </Grid>
+</Window>

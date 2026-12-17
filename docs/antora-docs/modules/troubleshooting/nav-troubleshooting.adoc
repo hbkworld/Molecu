@@ -1,0 +1,10 @@
+* xref:troubleshooting.adoc[**Troubleshooting**]
+
+** xref:troubleshooting_guide.adoc[Troubleshooting Guide]
+*** xref:troubleshooting_connection.adoc[Connection loss and slow download speeds]
+*** xref:troubleshooting_no_data.adoc[Cannot download data]
+*** xref:troubleshooting_adapters_and_hubs.adoc[Issues when using Ethernet adapters and USB hubs]
+*** xref:manual_ip_configuration.adoc[Configure the Ethernet adapter manually]
+*** xref:troubleshooting_gateway_not_detected.adoc[Gateway not detected or no COM port showing up]
+
+** xref:repair_and_calibration.adoc[Repair and Calibration]

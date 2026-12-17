@@ -1,0 +1,189 @@
+[#gui-setup-guide]
+= Quickstart Guide
+:figure-caption!:
+:source-highlighter: rouge
+
+.Goal
+****
+Get your Molecu wireless vibration system up and running with the gateway connected to your PC.
+****
+
+.What you'll need
+****
+* Gateway with power adapter
+* Antennas (included with gateway)
+* Molecu wireless acceleromers
+* USB Type-A cable
+* Ethernet cable (RJ45)
+* Windows PC
+****
+
+== Step 1: Attach the antennas
+
+image::Gateway_diagram_light.drawio.svg[image,align="center"]
+
+Screw in the antennas at their respective connectors on the gateway. The slightly longer antenna is 860-870MHz; the shorter ones are 2.4GHz.
+
+[tabs]
+====
+3-Channel::
++
+* 1x 860-870MHz antenna (longer) → 'Rx/Tx Ch1' connector
+* 1x 2.4GHz antenna (shorter) → 'Rx' connector
+
+7-Channel::
++
+* 1x 860-870MHz antenna (longer) → 'Rx/Tx Ch1' connector
+* 2x 2.4GHz antennas (shorter) → 'Rx' connectors
+====
+
+[NOTE]
+====
+The 'Trig In' connector is not needed for basic setup.
+====
+
+== Step 2: Connect the cables
+
+. *USB*: Connect the 'PC Con' connector of the gateway to the PC
+. *Ethernet*: Connect the 'Data Out' connector to the PC
+. *Power*: Connect the 5V DC adapter to a power outlet
+
+Power on the gateway using the front button. The indicator should light up green.
+
+[#step-3-install-and-configure]
+== Step 3: Install the software and set the sensor IDs
+
+Have the last 4 hex digits printed on each sensor ready (e.g. `01 70`).
+
+image::sensor_white_leds.drawio.png[image,width=140,align="center"]
+
+[tabs]
+====
+GUI::
++
+--
+. Run the installer (`MolecuSensorsGUI.msi` or `setup.exe`) and follow the prompts.
+. Download image:MolecuConfiguration.png[,20,20] `MolecuConfiguration.exe` from GitHub releases and run it.
++
+NOTE: The configurator finds the default installation path automatically. If you chose a different path during installation, select it from within the configurator.
+--
+
+SDK::
++
+--
+. Clone the repository:
++
+[source,shell]
+----
+git clone https://github.com/hbkworld/Molecu.git
+----
+
+. Set the sensor IDs using either method:
+** *MolecuConfiguration.exe*: Download it from GitHub releases, copy it into `MolecuLib/` next to the `cfg` folder, and run it.
+** *Terminal configurator*: From the repository root, run:
++
+[source,shell]
+----
+cd Python/configurator
+uv run configure_gateway.py
+----
+--
+====
+
+The configurator guides you through:
+
+. Choosing the gateway type (3-Channel / 7-Channel)
+. Entering sensor IDs (hex values from sensor labels)
+. Selecting download channel frequencies
+. Saving `SensorIds.txt` and `RackIds.txt`
+
+.Manual configuration (click to expand)
+[%collapsible]
+======
+If you prefer to edit the files manually:
+
+. Locate the `cfg` folder in the installation directory and open `SensorIds.txt` and `RackIds.txt` with a text editor
+
+. Select the tab based on your gateway type and replace your files with the example contents
+
+[tabs]
+=====
+3-Channel::
++
+[source,SensorIds.txt]
+----
+#Rack Sensors Ids
+# Format II II QQ QQ QQ SS SS
+# II II - sensor id
+# QQ QQ QQ  - sensor frequency 
+# SS SS - sensor sensitivity
+
+II II 09 62 00 00 00 F8 
+II II 09 68 00 00 00 F8 
+II II 09 6E 00 00 00 F8 
+----
+7-Channel::
++
+[source,SensorIds.txt]
+----
+#Rack Sensors Ids
+# Format II II QQ QQ QQ SS SS
+# II II - sensor id
+# QQ QQ QQ  - sensor frequency 
+# SS SS - sensor sensitivity
+
+II II 09 62 00 00 00 F8 
+II II 09 68 00 00 00 F8 
+II II 09 6E 00 00 00 F8 
+II II 09 74 00 00 00 F8 
+II II 09 7A 00 00 00 F8 
+II II 09 80 00 00 00 F8  
+II II 09 86 00 00 00 F8  
+----
+=====
+
+[tabs]
+=====
+3-Channel::
++
+[source,RackIds.txt]
+----
+#Rack Transceivers Ids v1
+01 00 10 00 00
+02 09 62 00 00
+03 09 68 00 00
+04 09 6E 00 00
+----
+7-Channel::
++
+[source,RackIds.txt]
+----
+#Rack Transceivers Ids v1
+01 00 10 00 00
+02 09 62 00 00
+03 09 68 00 00
+04 09 6E 00 00
+05 09 74 00 00
+06 09 7A 00 00
+07 09 80 00 00
+08 09 86 00 00
+----
+=====
+
+[start=3]
+. Note the last 4 digits on the ID printed on each sensor and populate the `II II` columns in `SensorIds.txt`
+
+[NOTE]
+=====
+`RackIds.txt` contains the communication channel frequencies. These values should not be modified unless you're troubleshooting connection issues.
+=====
+======
+
+== Done
+
+Your Molecu system is ready to start measuring.
+
+=== Next steps
+
+* xref:user_guide:GUI_guide.adoc[*GUI User Guide*] Learn how to use the desktop application
+* xref:SDK:SDK_guide.adoc[*SDK User Guide*] Build custom workflows with MolecuLib and Python

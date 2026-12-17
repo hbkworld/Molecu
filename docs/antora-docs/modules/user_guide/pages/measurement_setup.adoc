@@ -1,0 +1,26 @@
+== Measurement Setup
+
+**4. Remove the sensors from the charging case**
+
+While connected to the charging case, the sensors are in a deep sleep state consuming minimal energy and disabling wireless communication.
+
+Disconnecting them from the case enables communication and puts them in the normal sleep state where the green LED blinks once every 10 seconds. Refer to xref:FAQ:FAQ.adoc#LEDs[sensor and gateway LEDs] for more info on the status indicators.
+
+image::recording/sensor_green_Rx_light.drawio.svg[image,align="left"]
+
+**5. Select your `Sampling Rate`, `Record Length` and the on-board `Auto FFT` option**
+
+image::recording/Screenshot_8.png[image,align="center"]
+
+NOTE: The recording operation cannot be stopped before the full duration is elapsed. Choose the record length carefully, long lengths ensure capture of the event under interest but increase the download time overhead.
+
+**6. Press `Wake up & Config`**
+
+
+Before this step, the sensors are in sleep mode. In sleep mode, the sensors can accept the Wake Up command and be awakened, after that the green light on the sensor blinks once every second, indicating that the sensors are now awake and actively waiting for commands from the gateway.
+
+image::recording/Screenshot_5.png[image,align="center"]
+
+NOTE: `Wake up & Config` broadcasts the wake up command and listens for the sensors' ping back. After a successful ping back to the gateway they receive the current measurement configuration and are ready to be armed.
+
+TIP: After almost all commands the gateway listens for the sensors' ping back, signaling the operation was completed successfully. Failing to receive the ping marks a sensor with a red status. Use `Wake up & Config` to re-establish connection with a red sensor.

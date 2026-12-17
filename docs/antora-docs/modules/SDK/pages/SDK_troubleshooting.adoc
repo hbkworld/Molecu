@@ -1,0 +1,37 @@
+= Troubleshooting
+
+== Exception when loading the DLL
+
+This call:
+
+```
+clr.AddReference("dll/MolecuAPINetStd")
+```
+
+raises the following exception because Windows marked `MolecuAPINetStd.dll` as unsafe during download.
+
+```
+NotSupportedException: An attempt was made to load an assembly from a network location 
+which would have caused the assembly to be sandboxed in previous versions of the .NET 
+Framework. This release of the .NET Framework does not enable CAS policy by default, 
+so this load may be dangerous. If this load is not intended to sandbox the assembly, 
+please enable the loadFromRemoteSources switch. See http://go.microsoft.com/fwlink/?LinkId=155569 
+for more information.
+```
+
+To unblock the file, open its properties, select `Unblock`, and click `Apply`.
+
+== Windows Firewall and network profile
+
+If the Python API fails to download data while the GUI works, the network profile of the Ethernet adapter may be blocking the Python process.
+
+Change the network adapter to Private:
+
+[source,powershell]
+----
+Set-NetConnectionProfile -InterfaceAlias "ETHERNET_ADAPTER" -NetworkCategory Private
+----
+
+Replace `ETHERNET_ADAPTER` with the name of your Ethernet adapter. Find it under `View Network Connections` in the Control Panel.
+
+image::network connections.png[image,align="center"]

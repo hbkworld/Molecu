@@ -1,0 +1,11 @@
+build
+.venv
+configure_gateway.spec
+dist
+*.egg-info/
+
+# Nuitka build artifacts
+*.build/
+*.onefile-build/
+*.dist/
+.nuitka-cache/

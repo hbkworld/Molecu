@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Quickstart Guide :: Molecu</title>
+    <link rel="prev" href="../overview/software.html">
+    <link rel="next" href="../user_guide/GUI_guide.html">
+    <meta name="generator" content="Antora 3.2.1">
+    <script>
+!function (navWidth) {
+  if (navWidth) document.documentElement.style.setProperty('--nav-width', `${navWidth}px`)
+}(localStorage && localStorage.getItem('nav-width'))
+    </script>
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/search.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/page-search.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/asciidoctor-tabs.css">
+
+    <meta name="antora-ui-version" content="e250f1b89401a626d8b74257bb92de420262c585"> 
+    <meta name="version" content="1.4.2">
+    <meta name="component" content="molecu">
+    <meta name="latest-version" content="false">
+    <link rel="icon" href="../../../_/img/favicon.ico" type="image/vnd.microsoft.icon">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="../introduction.html">
+            <img id="bblogo" class="block" src="../../../_/img/HBK_New_Logo.svg" alt="Molecu">
+        </a>
+            <div class="navbar-item search hide-for-print">
+                <input id="search-input" type="text" placeholder="Search the docs">
+            </div>
+        <script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="molecu" data-version="1.4.2">
+  <aside class="nav">
+    <div class="panels">
+      <div class="nav-panel-menu is-active" data-panel="menu">
+        <nav class="nav-menu">
+<div class="context">
+  <span class="title">Molecu - Documentation</span>
+  <span class="version">1.4.2</span>
+  <button class="browse-version" id="browse-version">
+    <svg
+      height="24px"
+      id="Layer_1"
+      style="enable-background:new 0 0 512 512;"
+      version="1.1"
+      viewBox="0 0 512 512"
+      width="24px"
+      xml:space="preserve"
+    ><g><path
+          d="M256,224c-17.7,0-32,14.3-32,32s14.3,32,32,32c17.7,0,32-14.3,32-32S273.7,224,256,224L256,224z"
+        ></path><path
+          d="M128.4,224c-17.7,0-32,14.3-32,32s14.3,32,32,32c17.7,0,32-14.3,32-32S146,224,128.4,224L128.4,224z"
+        ></path><path
+          d="M384,224c-17.7,0-32,14.3-32,32s14.3,32,32,32s32-14.3,32-32S401.7,224,384,224L384,224z"
+        ></path></g></svg>
+  </button>
+  </div><ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link page"  href="../overview/overview.html"><strong>System Overview</strong></a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../overview/hardware.html">Hardware</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../overview/software.html">Software</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link page"  href="setup.html"><strong>Quickstart Guide</strong></a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link page"  href="../user_guide/GUI_guide.html"><strong>GUI User Guide</strong></a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/hardware_setup.html">Hardware Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/measurement_setup.html">Measurement Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/record.html">Record</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/downloading.html">Download</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/monitor.html">Monitor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../user_guide/maintenance.html">Maintenance</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link page"  href="../SDK/SDK_guide.html"><strong>SDK</strong></a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../SDK/Python_API.html">Molecu Python API</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../SDK/SDK_troubleshooting.html">Troubleshooting</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link page"  href="../maintenance_and_storage/maintenance_and_storage.html"><strong>Maintenance and Storage</strong></a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting.html"><strong>Troubleshooting</strong></a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting_guide.html">Troubleshooting Guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting_connection.html">Connection loss and slow download speeds</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting_no_data.html">Cannot download data</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting_adapters_and_hubs.html">Issues when using Ethernet adapters and USB hubs</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link page"  href="../troubleshooting/manual_ip_configuration.html">Configure the Ethernet adapter manually</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link page"  href="../troubleshooting/troubleshooting_gateway_not_detected.html">Gateway not detected or no COM port showing up</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link page"  href="../troubleshooting/repair_and_calibration.html">Repair and Calibration</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link page"  href="../parts_and_configurations/parts_and_configurations.html"><strong>Parts and Configurations</strong></a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link page"  href="../specifications/specifications.html"><strong>Specifications</strong></a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link page"  href="../FAQ/FAQ.html"><strong>Frequently Asked Questions (FAQ)</strong></a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link page"  href="../safety/safety.html"><strong>Safety Information</strong></a>
+  </li>
+</ul>
+  </li>
+</ul>
+          <div class="toggle-sm">
+            <button id="nav-toggle-2" class="nav-toggle"></button>
+          </div>
+        </nav>
+      </div>
+      <div class="nav-collapse">
+        <button id="nav-collapse-toggle"><span></span></button>        
+      </div>
+    </div>
+    <div class="nav-resize"></div>
+  </aside>
+</div>
+<script>
+!function (sidebar) {
+  if (sidebar) {
+    document.body.classList.add('nav-sm')
+  }
+}(localStorage && localStorage.getItem('sidebar') === 'close')
+</script><main class="article">
+<div class="toolbar" role="navigation">
+  <button id="nav-toggle-1" class="nav-toggle"></button>
+</div>
+  <div class="content">
+<aside class="sidebar">
+  <div class="content">
+    <div
+      class="toc"
+      data-title="Quickstart Guide"
+      data-levels="3"
+    >
+      <div class="toc-menu"></div>
+    </div>
+    <div class="sidebar-links">
+        <a href="https://github.com/hbkworld/Molecu" title="GitHub">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="512px"
+            id="Layer_1"
+            version="1.1"
+            viewBox="0 0 512 512"
+            width="512px"
+          ><style type="text/css"><![CDATA[
+              .st0{fill-rule:evenodd;clip-rule:evenodd;} ]]></style><g><path
+                class="st0"
+                d="M256,32C132.3,32,32,134.8,32,261.7c0,101.5,64.2,187.5,153.2,217.9c11.2,2.1,15.3-5,15.3-11.1   c0-5.5-0.2-19.9-0.3-39.1c-62.3,13.9-75.5-30.8-75.5-30.8c-10.2-26.5-24.9-33.6-24.9-33.6c-20.3-14.3,1.5-14,1.5-14   c22.5,1.6,34.3,23.7,34.3,23.7c20,35.1,52.4,25,65.2,19.1c2-14.8,7.8-25,14.2-30.7c-49.7-5.8-102-25.5-102-113.5   c0-25.1,8.7-45.6,23-61.6c-2.3-5.8-10-29.2,2.2-60.8c0,0,18.8-6.2,61.6,23.5c17.9-5.1,37-7.6,56.1-7.7c19,0.1,38.2,2.6,56.1,7.7   c42.8-29.7,61.5-23.5,61.5-23.5c12.2,31.6,4.5,55,2.2,60.8c14.3,16.1,23,36.6,23,61.6c0,88.2-52.4,107.6-102.3,113.3   c8,7.1,15.2,21.1,15.2,42.5c0,30.7-0.3,55.5-0.3,63c0,6.1,4,13.3,15.4,11C415.9,449.1,480,363.1,480,261.7   C480,134.8,379.7,32,256,32z"
+              ></path></g></svg>
+          GitHub Project
+        </a>
+    </div>
+  </div>
+</aside>
+<article class="doc">
+<div class="breadcrumbs-container">
+  <nav class="breadcrumbs" aria-label="breadcrumbs">
+    <ul>
+      <li><a href="../introduction.html">Molecu - Documentation</a></li>
+      <li><a href="setup.html"><strong>Quickstart Guide</strong></a></li>
+    </ul>
+  </nav>
+</div><h1 id="page-title" class="page">Quickstart Guide</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Goal</div>
+<div class="paragraph">
+<p>Get your Molecu wireless vibration system up and running with the gateway connected to your PC.</p>
+</div>
+</div>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">What you&#8217;ll need</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Gateway with power adapter</p>
+</li>
+<li>
+<p>Antennas (included with gateway)</p>
+</li>
+<li>
+<p>Molecu wireless acceleromers</p>
+</li>
+<li>
+<p>USB Type-A cable</p>
+</li>
+<li>
+<p>Ethernet cable (RJ45)</p>
+</li>
+<li>
+<p>Windows PC</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_1_attach_the_antennas"><a class="anchor" href="#_step_1_attach_the_antennas"></a>Step 1: Attach the antennas</h2>
+<div class="sectionbody">
+<div class="imageblock text-center">
+<div class="content">
+<img src="_images/Gateway_diagram_light.drawio.svg" alt="image">
+</div>
+</div>
+<div class="paragraph">
+<p>Screw in the antennas at their respective connectors on the gateway. The slightly longer antenna is 860-870MHz; the shorter ones are 2.4GHz.</p>
+</div>
+<div id="_tabs_1" class="openblock tabs is-sync is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="_tabs_1_3_channel" class="tab">
+<p>3-Channel</p>
+</li>
+<li id="_tabs_1_7_channel" class="tab">
+<p>7-Channel</p>
+</li>
+</ul>
+</div>
+<div id="_tabs_1_3_channel--panel" class="tabpanel" aria-labelledby="_tabs_1_3_channel">
+<div class="ulist">
+<ul>
+<li>
+<p>1x 860-870MHz antenna (longer) → 'Rx/Tx Ch1' connector</p>
+</li>
+<li>
+<p>1x 2.4GHz antenna (shorter) → 'Rx' connector</p>
+</li>
+</ul>
+</div>
+</div>
+<div id="_tabs_1_7_channel--panel" class="tabpanel" aria-labelledby="_tabs_1_7_channel">
+<div class="ulist">
+<ul>
+<li>
+<p>1x 860-870MHz antenna (longer) → 'Rx/Tx Ch1' connector</p>
+</li>
+<li>
+<p>2x 2.4GHz antennas (shorter) → 'Rx' connectors</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The 'Trig In' connector is not needed for basic setup.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_step_2_connect_the_cables"><a class="anchor" href="#_step_2_connect_the_cables"></a>Step 2: Connect the cables</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>USB</strong>: Connect the 'PC Con' connector of the gateway to the PC</p>
+</li>
+<li>
+<p><strong>Ethernet</strong>: Connect the 'Data Out' connector to the PC</p>
+</li>
+<li>
+<p><strong>Power</strong>: Connect the 5V DC adapter to a power outlet</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Power on the gateway using the front button. The indicator should light up green.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="step-3-install-and-configure"><a class="anchor" href="#step-3-install-and-configure"></a>Step 3: Install the software and set the sensor IDs</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Have the last 4 hex digits printed on each sensor ready (e.g. <code>01 70</code>).</p>
+</div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="_images/sensor_white_leds.drawio.png" alt="image" width="140">
+</div>
+</div>
+<div id="_tabs_2" class="openblock tabs is-sync is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="_tabs_2_gui" class="tab">
+<p>GUI</p>
+</li>
+<li id="_tabs_2_sdk" class="tab">
+<p>SDK</p>
+</li>
+</ul>
+</div>
+<div id="_tabs_2_gui--panel" class="tabpanel" aria-labelledby="_tabs_2_gui">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Run the installer (<code>MolecuSensorsGUI.msi</code> or <code>setup.exe</code>) and follow the prompts.</p>
+</li>
+<li>
+<p>Download <span class="image"><img src="_images/MolecuConfiguration.png" alt="MolecuConfiguration" width="20" height="20"></span> <code>MolecuConfiguration.exe</code> from GitHub releases and run it.</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The configurator finds the default installation path automatically. If you chose a different path during installation, select it from within the configurator.
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div id="_tabs_2_sdk--panel" class="tabpanel" aria-labelledby="_tabs_2_sdk">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Clone the repository:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">git clone https://github.com/hbkworld/Molecu.git</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Set the sensor IDs using either method:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>MolecuConfiguration.exe</strong>: Download it from GitHub releases, copy it into <code>MolecuLib/</code> next to the <code>cfg</code> folder, and run it.</p>
+</li>
+<li>
+<p><strong>Terminal configurator</strong>: From the repository root, run:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-shell hljs" data-lang="shell">cd Python/configurator
+uv run configure_gateway.py</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The configurator guides you through:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choosing the gateway type (3-Channel / 7-Channel)</p>
+</li>
+<li>
+<p>Entering sensor IDs (hex values from sensor labels)</p>
+</li>
+<li>
+<p>Selecting download channel frequencies</p>
+</li>
+<li>
+<p>Saving <code>SensorIds.txt</code> and <code>RackIds.txt</code></p>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title">Manual configuration (click to expand)</summary>
+<div class="content">
+<div class="paragraph">
+<p>If you prefer to edit the files manually:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Locate the <code>cfg</code> folder in the installation directory and open <code>SensorIds.txt</code> and <code>RackIds.txt</code> with a text editor</p>
+</li>
+<li>
+<p>Select the tab based on your gateway type and replace your files with the example contents</p>
+</li>
+</ol>
+</div>
+<div id="_tabs_3" class="openblock tabs is-sync is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="_tabs_3_3_channel" class="tab">
+<p>3-Channel</p>
+</li>
+<li id="_tabs_3_7_channel" class="tab">
+<p>7-Channel</p>
+</li>
+</ul>
+</div>
+<div id="_tabs_3_3_channel--panel" class="tabpanel" aria-labelledby="_tabs_3_3_channel">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-SensorIds.txt hljs" data-lang="SensorIds.txt">#Rack Sensors Ids
+# Format II II QQ QQ QQ SS SS
+# II II - sensor id
+# QQ QQ QQ  - sensor frequency
+# SS SS - sensor sensitivity
+
+II II 09 62 00 00 00 F8
+II II 09 68 00 00 00 F8
+II II 09 6E 00 00 00 F8</code></pre>
+</div>
+</div>
+</div>
+<div id="_tabs_3_7_channel--panel" class="tabpanel" aria-labelledby="_tabs_3_7_channel">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-SensorIds.txt hljs" data-lang="SensorIds.txt">#Rack Sensors Ids
+# Format II II QQ QQ QQ SS SS
+# II II - sensor id
+# QQ QQ QQ  - sensor frequency
+# SS SS - sensor sensitivity
+
+II II 09 62 00 00 00 F8
+II II 09 68 00 00 00 F8
+II II 09 6E 00 00 00 F8
+II II 09 74 00 00 00 F8
+II II 09 7A 00 00 00 F8
+II II 09 80 00 00 00 F8
+II II 09 86 00 00 00 F8</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="_tabs_4" class="openblock tabs is-sync is-loading">
+<div class="content">
+<div class="ulist tablist">
+<ul>
+<li id="_tabs_4_3_channel" class="tab">
+<p>3-Channel</p>
+</li>
+<li id="_tabs_4_7_channel" class="tab">
+<p>7-Channel</p>
+</li>
+</ul>
+</div>
+<div id="_tabs_4_3_channel--panel" class="tabpanel" aria-labelledby="_tabs_4_3_channel">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-RackIds.txt hljs" data-lang="RackIds.txt">#Rack Transceivers Ids v1
+01 00 10 00 00
+02 09 62 00 00
+03 09 68 00 00
+04 09 6E 00 00</code></pre>
+</div>
+</div>
+</div>
+<div id="_tabs_4_7_channel--panel" class="tabpanel" aria-labelledby="_tabs_4_7_channel">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-RackIds.txt hljs" data-lang="RackIds.txt">#Rack Transceivers Ids v1
+01 00 10 00 00
+02 09 62 00 00
+03 09 68 00 00
+04 09 6E 00 00
+05 09 74 00 00
+06 09 7A 00 00
+07 09 80 00 00
+08 09 86 00 00</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic" start="3">
+<li>
+<p>Note the last 4 digits on the ID printed on each sensor and populate the <code>II II</code> columns in <code>SensorIds.txt</code></p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><code>RackIds.txt</code> contains the communication channel frequencies. These values should not be modified unless you&#8217;re troubleshooting connection issues.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_done"><a class="anchor" href="#_done"></a>Done</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Your Molecu system is ready to start measuring.</p>
+</div>
+<div class="sect2">
+<h3 id="_next_steps"><a class="anchor" href="#_next_steps"></a>Next steps</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../user_guide/GUI_guide.html" class="xref page"><strong>GUI User Guide</strong></a> Learn how to use the desktop application</p>
+</li>
+<li>
+<p><a href="../SDK/SDK_guide.html" class="xref page"><strong>SDK User Guide</strong></a> Build custom workflows with MolecuLib and Python</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="../overview/software.html">Software</a></span>
+  <span class="next"><a href="../user_guide/GUI_guide.html"><strong>GUI User Guide</strong></a></span>
+</nav>
+</article>  </div>
+</main>
+<div class="modal micromodal-slide" id="modal-versions" aria-hidden="true">
+    <div class="modal__overlay" tabindex="-1" data-micromodal-close>
+        <div class="modal__container" role="dialog" aria-modal="true">
+            <main class="modal__content" id="modal-versions-content">
+              <button data-micromodal-close class="modal-versions-close">
+                <svg width="28px" height="28px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><style>.cls-1h{fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round;stroke-width:2px;}</style></defs><title/><g id="cross"><line class="cls-1h" x1="7" x2="25" y1="7" y2="25"/><line class="cls-1h" x1="7" x2="25" y1="25" y2="7"/></g></svg>
+              </button>
+              <div class="colset">
+                <div class="col-left">
+
+                  <ul class="nav-versions">
+                      <li class="component">
+                        <div>
+                          <a class="title" href="../introduction.html">Molecu - Documentation</a>
+                        </div>                        <div class="version-item is-active">
+                          <div>
+                            <button class="version-toggle" type="button">
+                              <span></span>
+                              Stable
+                            </button>
+                          </div>
+                          <ul class="versions">
+  <li class="version">
+    <a href="../introduction.html">
+      1.4.2
+    </a>
+  </li>
+</ul>                        </div>
+                        
+                      </li>
+                  </ul>
+                </div>
+                <div class="col-right">
+                </div>
+              </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+</div>
+<script src="../../../_/js/vendor/import.js"></script>
+<script src="../../../_/js/site.js"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script async src="../../../_/js/vendor/asciidoctor-tabs.js" data-sync-storage-key="docs:preferred-tab"></script>
+  </body>
+</html>

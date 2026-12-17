@@ -1,0 +1,13 @@
+#Rack Sensors Ids
+# Format II II QQ QQ QQ QQ SS SS
+# II II - sensor id
+# QQ QQ QQ QQ - sensor frequency 
+# SS SS - sensor sensitivity
+
+02 AA 09 62 00 00 00 F8 
+02 AB 09 68 00 00 00 F8 
+02 AC 09 6E 00 00 00 F8 
+02 AD 09 74 00 00 00 F8 
+02 AE 09 7A 00 00 00 F8 
+02 AF 09 80 00 00 00 F8  
+02 B0 09 86 00 00 00 F8  

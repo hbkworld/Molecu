@@ -1,0 +1,90 @@
+/* stylelint-disable */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../font/montserrat-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("../font/montserrat-500.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("../font/montserrat-600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+/* roboto-regular - latin */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../font/roboto-regular.ttf") format("truetype");
+  font-display: swap;
+}
+/* roboto-italic - latin */
+@font-face {
+  font-family: "Roboto";
+  font-style: italic;
+  font-weight: 400;
+  src: url("../font/roboto-italic.ttf") format("truetype");
+  font-display: swap;
+}
+/* roboto-600 - latin */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 600;
+  src: url("../font/roboto-600.ttf") format("truetype");
+  font-display: swap;
+}
+/* roboto-700 - latin */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../font/roboto-700.ttf") format("truetype");
+  font-display: swap;
+}
+/* work-sans-regular - latin */
+@font-face {
+  font-family: "Work Sans";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../font/work-sans-v5-latin-regular.eot"); /* IE9 Compat Modes */
+  src: url("../font/work-sans-v5-latin-regular.eot?#iefix")
+      format("embedded-opentype"),
+    /* IE6-IE8 */ url("../font/work-sans-v5-latin-regular.woff2")
+      format("woff2"),
+    /* Super Modern Browsers */ url("../font/work-sans-v5-latin-regular.woff")
+      format("woff"),
+    /* Modern Browsers */ url("../font/work-sans-v5-latin-regular.ttf")
+      format("truetype"),
+    /* Safari, Android, iOS */
+      url("../font/work-sans-v5-latin-regular.svg#WorkSans") format("svg"); /* Legacy iOS */
+  font-display: swap;
+}
+/* work-sans-700 - latin */
+@font-face {
+  font-family: "Work Sans";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../font/work-sans-v5-latin-700.eot"); /* IE9 Compat Modes */
+  src: url("../font/work-sans-v5-latin-700.eot?#iefix")
+      format("embedded-opentype"),
+    /* IE6-IE8 */ url("../font/work-sans-v5-latin-700.woff2") format("woff2"),
+    /* Super Modern Browsers */ url("../font/work-sans-v5-latin-700.woff")
+      format("woff"),
+    /* Modern Browsers */ url("../font/work-sans-v5-latin-700.ttf")
+      format("truetype"),
+    /* Safari, Android, iOS */
+      url("../font/work-sans-v5-latin-700.svg#WorkSans") format("svg"); /* Legacy iOS */
+  font-display: swap;
+}

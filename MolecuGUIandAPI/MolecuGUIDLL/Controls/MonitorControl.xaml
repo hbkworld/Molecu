@@ -1,0 +1,85 @@
+﻿<UserControl x:Class="MolekuGUIDLL.Controls.MonitorControl"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MolekuGUIDLL.Controls"
+        xmlns:localConvert="clr-namespace:MolekuGUIDLL.Converters"             
+        mc:Ignorable="d"
+        DataContext="{Binding MainVM, Source={StaticResource Locator}}" Loaded="UserControl_Loaded">
+    <UserControl.Resources>
+        <CollectionViewSource x:Key="SensorHWCollectionView" Source="{Binding SensorHWList}" Filter="FilterEnabledItems"/>
+
+        <localConvert:ConnectionStateImagesConverters x:Key="connectionStateImagesConverters" />
+        <localConvert:MasterStateImagesConverters x:Key="masterStateImagesConverters" />
+        <localConvert:SensorStateImagesConverters x:Key="sensorStateImagesConverters" />
+
+    </UserControl.Resources>
+
+    <Grid  Background="#d5d4d5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="43"/>
+            <RowDefinition Height="174"/>
+            <RowDefinition Height="225*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="89*"/>
+            <ColumnDefinition Width="16*"/>
+        </Grid.ColumnDefinitions>
+        <DataGrid x:Name="shwlist" ItemsSource="{Binding Source={StaticResource SensorHWCollectionView}}" 
+                  AutoGenerateColumns="False" 
+                  CanUserAddRows="False" 
+                  Margin="24,10,3,10" Grid.Row="1">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding DisplayId}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="SensorId" Binding="{Binding SensorIDStr}" IsReadOnly="True"/>
+                <!--                <DataGridTextColumn Header="Sensitivity" Binding="{Binding Sensitivity}" IsReadOnly="True"/>  -->
+                <DataGridTemplateColumn CanUserResize="False" Header="Sensitivity" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock x:Name="silblInfoID1" VerticalAlignment="Top" >
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="{}Sx: {0} Sy: {1} Sz: {2}">
+                                            <Binding Path="SX" />
+                                            <Binding Path="SY" />
+                                            <Binding Path="SZ" />
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Label" Binding="{Binding Label}"/>
+                <DataGridTextColumn Header="Node" Binding="{Binding Node}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Orientation" Binding="{Binding Orientation}"/>
+                <DataGridTemplateColumn CanUserResize="False" Header="Status">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <Ellipse Width="15" Height="15" Style="{Binding Status, Converter={StaticResource sensorStateImagesConverters}}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Battery" Binding="{Binding BatteryLevel, StringFormat=\{0\} %}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Memory Free" Binding="{Binding MemoryRemaining, StringFormat=\{0\} %}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="BatteryVoltage" Binding="{Binding BatteryVoltage,StringFormat=\{0:F2\} mV}" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Temperature" Binding="{Binding Temperature, StringFormat=\{0:F2\} C}" IsReadOnly="True"/>
+
+            </DataGrid.Columns>
+        </DataGrid>
+        <ScrollViewer x:Name="sw" Margin="10,0,10,0" Grid.ColumnSpan="2" Grid.Row="2">
+            <StackPanel x:Name="stackPanel" />
+        </ScrollViewer>
+        <Button x:Name="butStart" Content="Start" VerticalAlignment="Top" Height="45"                      
+            FontWeight="Bold" Margin="10,38,0,0" Click="butStart_Click" HorizontalAlignment="Left" Width="101" Grid.Row="1" Grid.Column="1"/>
+        <Button x:Name="butRTMode" Content="Enter Streaming" Grid.Column="1" HorizontalAlignment="Left" Margin="10,13,0,0" Grid.Row="1" VerticalAlignment="Top" Width="101" Click="butRTMode_Click" AutomationProperties.HelpText=""/>
+        <Button x:Name="butRecMode" Content="Exit Streaming" Grid.Column="1" HorizontalAlignment="Left" Margin="10,88,0,0" Grid.Row="1" VerticalAlignment="Top" Width="101" Click="butRecMode_Click"/>
+        <Label Content="Monitor" HorizontalAlignment="Left" Margin="20,10,0,0" VerticalAlignment="Top" FontSize="24" FontFamily="{StaticResource AppHeadline}" Height="38" Width="193" Grid.RowSpan="2"/>
+
+    </Grid>
+</UserControl>

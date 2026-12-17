@@ -1,0 +1,3 @@
+# Active WVS Set Data File
+SETNAME=NEW CC1352
+0,1

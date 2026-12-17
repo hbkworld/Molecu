@@ -1,0 +1,20 @@
+name: molecu
+title: Molecu - Documentation
+version: "1.4.2"
+start_page: ROOT:introduction.adoc
+asciidoc:
+  attributes:
+    page-toclevels: 3@
+    experimental: true
+
+nav:
+- modules/overview/nav-overview.adoc
+- modules/setup_guide/nav-setup_guide.adoc
+- modules/user_guide/nav-user_guide.adoc
+- modules/SDK/nav-SDK.adoc
+- modules/maintenance_and_storage/nav-maintenance_and_storage.adoc
+- modules/troubleshooting/nav-troubleshooting.adoc
+- modules/parts_and_configurations/nav-parts_and_configurations.adoc
+- modules/specifications/nav-specifications.adoc
+- modules/FAQ/nav-faq.adoc
+- modules/safety/nav-safety.adoc

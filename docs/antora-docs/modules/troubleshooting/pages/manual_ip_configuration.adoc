@@ -1,0 +1,41 @@
+[#manual-ip-configuration]
+= Configure the Ethernet adapter manually
+
+The GUI and the xref:SDK:Python_API.adoc[Molecu Python API] set the IP address of the Ethernet adapter connected to the gateway when you connect. Configure it manually if:
+
+* the automatic configuration fails, or several adapters could be connected to the gateway, or
+* you use MolecuLib from a language other than Python.
+
+The adapter needs the static IP address `192.168.0.4` with subnet mask `255.255.255.0`.
+
+IMPORTANT: Changing the IP address requires administrator rights, manually as well. Without them, ask your IT department to set it.
+
+. Open `View Network Connections` settings
++
+image::setup_guide:network connections.png[image,align="center"]
+
+. Right-click the network adapter connected to the gateway → *Properties*
++
+TIP: Unplug and replug the Ethernet cable to identify the correct adapter.
++
+image::setup_guide:network connections 4.png[image,align="center"]
+
+. Double-click *Internet Protocol Version 4 (TCP/IPv4)*
++
+image::setup_guide:Ethernet_Properties.png[image,align="center"]
+
+. Select *Use the following IP address:*
++
+image::setup_guide:IPV4_Properties.png[image,align="center"]
+
+. Enter:
+** IP Address: `192.168.0.4`
+** Subnet mask: `255.255.255.0`
+
+. Click *OK*
+
+NOTE: You do not need to modify the DNS server addresses.
+
+NOTE: To restore Internet access later, switch back to 'Obtain an IP address automatically'.
+
+TIP: Only one adapter should have `192.168.0.4`. See xref:troubleshooting_adapters_and_hubs.adoc#ethernet-adapters-and-docks[Ethernet adapters and docks].

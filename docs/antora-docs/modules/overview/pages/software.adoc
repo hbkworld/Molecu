@@ -1,0 +1,19 @@
+= Software
+
+The system is controlled using the SDK. It is distributed as a dynamically linked library and can be integrated with C#, Python, and other programming languages. See the example repositories at https://github.com/hbkworld/Molecu for C# and Python examples.
+
+image::Software_configuration_light.png[Software Configuration Diagram,75%,align="center"]
+
+'''
+
+The transition between app states for the SDK is outlined below. 
+
+.SDK state machine
+image::state_machine.png[SDK state machine,align="center"]
+
+'''
+
+The SDK keeps a state for each sensor too. Sensor status is based on command responses and pings.
+
+.Sensor status
+image::sensor_status.png[Sensor status,50%,align="center"]

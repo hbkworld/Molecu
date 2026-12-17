@@ -1,0 +1,42 @@
+= Monitor
+
+In this operation mode, the recorded values are transmitted live to the gateway, offering instant measurement, but with some missing segments.
+
+NOTE: If you are not continuing from the Recording section, please initialize the gateway and wake up the sensors before proceeding to the next steps.
+
+**1. Go to `Monitor` and enter `Streaming` mode**
+
+image::monitor/Screenshot_1.png[image,align="center"]
+
+**2. Press `Start` when activated**
+
+image::monitor/Screenshot_2.png[image,align="center"]
+
+After a few seconds, the graph is updated with values in real time.
+
+image::monitor/Screenshot_3.png[image,align="center"]
+
+The recording mode stops after 30 seconds and can be restarted by pressing `Start`.
+
+[NOTE]
+====
+Real time monitoring is only available at 512Sa/s. The duration (RTDuration) is set to 30s by default and can be changed through configuration file `MolekuGUIDLL.exe.config` located in the installation folder.
+
+[source,xml,MolekuGUIDLL.exe.config]
+----
+  <applicationSettings>
+    <MolekuGUIDLL.Properties.Settings>
+      <setting name="COMPort" serializeAs="String">
+        <value>15</value>
+      </setting>
+      <setting name="RTDuration" serializeAs="String">
+        <value>30</value>
+      </setting>
+    </MolekuGUIDLL.Properties.Settings>
+  </applicationSettings>
+----
+====
+
+**3. Exit `Streaming` mode to unlock the `Measurement Setup` and `Record` tabs**
+
+image::monitor/Screenshot_4.png[image,align="center"]
